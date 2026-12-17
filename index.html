@@ -274,6 +274,19 @@
     .pkg-card .p-name { font-size: 14px; font-weight: 700; color: var(--text); }
     .pkg-card .p-price { font-size: 15px; font-weight: 700; color: var(--gold); margin-top: 4px; }
 
+    /* Payment Method Selector */
+    .pay-method-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .pay-opt-btn {
+      padding: 10px 8px; border-radius: 12px; cursor: pointer; text-align: center;
+      border: 1px solid var(--border); background: rgba(10, 9, 7, 0.85); color: var(--muted);
+      font-family: 'Hind Siliguri', sans-serif; font-size: 12.5px; font-weight: 700; transition: 0.16s;
+    }
+    .pay-opt-btn.active {
+      border-color: var(--gold); background: rgba(255, 210, 76, 0.16); color: var(--gold);
+      box-shadow: 0 0 12px rgba(255, 210, 76, 0.18);
+    }
+    .pay-opt-btn small { display: block; font-size: 11px; font-weight: 600; margin-top: 2px; opacity: 0.9; }
+
     /* Forms & Buttons */
     .card-box { padding: 14px; margin-bottom: 14px; }
     .step-title { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
@@ -299,6 +312,9 @@
     .btn-gold {
       background: linear-gradient(135deg, #ffe07d, #d4941a); color: #090703;
       box-shadow: 0 4px 16px rgba(255, 210, 76, 0.28);
+    }
+    .btn-success {
+      background: rgba(34, 197, 94, 0.2); color: var(--success); border: 1px solid rgba(34, 197, 94, 0.5);
     }
     .btn-outline {
       background: rgba(255, 210, 76, 0.08); color: var(--gold); border: 1px solid var(--border);
@@ -331,7 +347,7 @@
     .rank-card.active { border-color: var(--gold); background: rgba(255, 210, 76, 0.14); }
 
     /* Admin Tabs & 6-Section Pills */
-    .admin-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .admin-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 12px; }
     .sec-filter-row {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px;
     }
@@ -535,28 +551,28 @@
           <span class="g-num">১</span>
           <div class="g-text">
             <strong>Gmail দিয়ে অ্যাকাউন্ট লগইন করুন</strong>
-            <p>Profile ট্যাবে গিয়ে নিজের Gmail দিয়ে Sign in করুন। লগইন ছাড়া অর্ডার সাবমিট হবে না।</p>
+            <p>Profile ট্যাবে গিয়ে নিজের Gmail দিয়ে Sign in করুন। লগইন ছাড়া অর্ডার বা Add Money সাবমিট হবে না।</p>
           </div>
         </div>
         <div class="guide-step">
           <span class="g-num">২</span>
           <div class="g-text">
-            <strong>সেকশন ও প্যাকেজ সিলেক্ট করুন</strong>
-            <p>UID TOP UP, Weekly / Monthly, Weekly Lite, FC POINT, FC SILVER বা 2x Offer FC—যেকোনো কার্ডে ক্লিক করে পছন্দের প্যাকেজ বেছে নিন।</p>
+            <strong>ওয়ালেটে টাকা যোগ করুন অথবা সরাসরি bKash করুন</strong>
+            <p><strong>+</strong> বা <strong>Wallet</strong> থেকে bKash Send Money করে রিকোয়েস্ট পাঠান; অ্যাডমিন Approve করলে আপনার ওয়ালেটে টাকা জমা হবে।</p>
           </div>
         </div>
         <div class="guide-step">
           <span class="g-num">৩</span>
           <div class="g-text">
-            <strong>Player UID ও bKash Send Money করুন</strong>
-            <p>সঠিক Player UID দিন এবং <strong>01883536835</strong> নম্বরে <strong>Send Money</strong> করে আপনার নম্বর ও <strong>TrxID</strong> বসিয়ে Confirm Order চাপুন।</p>
+            <strong>প্যাকেজ সিলেক্ট করে Wallet বা bKash বেছে নিন</strong>
+            <p>পছন্দের প্যাকেজ ও Player UID দিয়ে <strong>Wallet</strong> (ব্যালেন্স থাকলে অটো টাকা কাটবে) অথবা <strong>bKash Send Money</strong> থেকে Confirm Order চাপুন।</p>
           </div>
         </div>
         <div class="guide-step">
           <span class="g-num">৪</span>
           <div class="g-text">
             <strong>Orders ট্যাবে লাইভ স্ট্যাটাস দেখুন</strong>
-            <p>অর্ডার করার পর নিচের <strong>Orders</strong> ট্যাবে গিয়ে আপনার অর্ডারের স্ট্যাটাস (Pending, Processing, Hold, Complete, Cancel) লাইভ দেখতে পারবেন।</p>
+            <p>অর্ডার করার পর নিচের <strong>Orders</strong> ট্যাবে গিয়ে আপনার অর্ডার বা Add Money রিকোয়েস্টের স্ট্যাটাস লাইভ দেখতে পারবেন।</p>
           </div>
         </div>
       </div>
@@ -619,20 +635,44 @@
         <div class="card-box glass">
           <div class="step-title">
             <span class="step-num">3</span>
-            <div><strong>Payment Method (bKash Only Send Money)</strong></div>
+            <div><strong>Payment Method (Wallet / bKash)</strong></div>
           </div>
-          <div class="pay-box">
-            Send Money করুন: <strong style="color:var(--gold);">01883536835</strong>
-            <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11px; margin-left:6px;" onclick="copyText('01883536835')">Copy</button>
+
+          <div class="pay-method-grid">
+            <button type="button" class="pay-opt-btn active" id="payOptWallet" onclick="selectPaymentMethod('wallet')">
+              Wallet থেকে
+              <small id="payOptWalletBal">ব্যালেন্স: ৳0</small>
+            </button>
+            <button type="button" class="pay-opt-btn" id="payOptBkash" onclick="selectPaymentMethod('bkash')">
+              bKash থেকে
+              <small>Send Money</small>
+            </button>
           </div>
-          <div class="field">
-            <label>আপনার bKash নম্বর *</label>
-            <input type="tel" id="senderNumber" placeholder="01XXXXXXXXX" required />
+
+          <!-- Wallet Payment Box -->
+          <div id="walletPayBox" class="pay-box" style="border-style:solid; background:rgba(255,210,76,0.1);">
+            <div>বর্তমান ওয়ালেট ব্যালেন্স: <strong id="topupWalletBalTxt" style="color:var(--gold);">৳0.00</strong></div>
+            <div id="walletBalanceStatus" style="font-size:12px; color:var(--muted); margin-top:3px;">
+              অর্ডার কনফার্ম করলে প্যাকেজের দাম আপনার ওয়ালেট থেকে কেটে নেওয়া হবে।
+            </div>
           </div>
-          <div class="field">
-            <label>Transaction ID (TrxID) *</label>
-            <input type="text" id="trxId" placeholder="যেমন: 9X7K2L4M1N" required />
+
+          <!-- bKash Payment Fields -->
+          <div id="bkashPayBox" style="display:none;">
+            <div class="pay-box">
+              Send Money করুন: <strong style="color:var(--gold);">01883536835</strong>
+              <button type="button" class="btn btn-outline" style="padding:2px 8px; font-size:11px; margin-left:6px;" onclick="copyText('01883536835')">Copy</button>
+            </div>
+            <div class="field">
+              <label>আপনার bKash নম্বর *</label>
+              <input type="tel" id="senderNumber" placeholder="01XXXXXXXXX" />
+            </div>
+            <div class="field">
+              <label>Transaction ID (TrxID) *</label>
+              <input type="text" id="trxId" placeholder="যেমন: 9X7K2L4M1N" />
+            </div>
           </div>
+
           <div style="display:flex; justify-content:space-between; margin:10px 0; font-size:14px;">
             <span>Total Amount</span>
             <strong id="orderTotalTxt" style="color:var(--gold);">৳ 87.00</strong>
@@ -792,24 +832,34 @@
           <button class="icon-btn" onclick="handleBack()">←</button>
           <div>
             <h3 style="color:var(--gold); font-size:17px;">Admin Dashboard</h3>
-            <small style="color:var(--muted);">6 Sections, Orders &amp; 19:9 Ad Banners</small>
+            <small style="color:var(--muted);">Orders, Add Money Requests, 6 Sections &amp; Ads</small>
           </div>
         </div>
         <button class="btn btn-outline" style="padding:6px 10px; font-size:11.5px;" onclick="lockAdmin()">Lock</button>
       </div>
 
       <div class="admin-tabs">
-        <button class="btn btn-gold" style="padding:9px 8px; font-size:12.5px;" id="admTabOrdersBtn" onclick="switchAdminTab('orders')">Orders</button>
-        <button class="btn btn-outline" style="padding:9px 8px; font-size:12.5px;" id="admTabProdBtn" onclick="switchAdminTab('products')">Products</button>
-        <button class="btn btn-outline" style="padding:9px 8px; font-size:12.5px;" id="admTabAdsBtn" onclick="switchAdminTab('ads')">Ad Photos</button>
+        <button class="btn btn-gold" style="padding:8px 4px; font-size:11.5px;" id="admTabOrdersBtn" onclick="switchAdminTab('orders')">Orders</button>
+        <button class="btn btn-outline" style="padding:8px 4px; font-size:11.5px;" id="admTabWalletBtn" onclick="switchAdminTab('wallet')">Add Money</button>
+        <button class="btn btn-outline" style="padding:8px 4px; font-size:11.5px;" id="admTabProdBtn" onclick="switchAdminTab('products')">Products</button>
+        <button class="btn btn-outline" style="padding:8px 4px; font-size:11.5px;" id="admTabAdsBtn" onclick="switchAdminTab('ads')">Ad Photos</button>
       </div>
 
-      <!-- Admin Tab 1: Orders -->
+      <!-- Admin Tab 1: Game Topup Orders -->
       <div id="adminOrdersView">
         <div id="adminOrdersList"><div class="empty glass">অর্ডার লোড হচ্ছে...</div></div>
       </div>
 
-      <!-- Admin Tab 2: 6 Sections Products -->
+      <!-- Admin Tab 2: Dedicated Add Money Requests Section -->
+      <div id="adminWalletView" style="display:none;">
+        <div class="card-box glass" style="padding:10px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:13px; color:var(--gold);">Add Money Requests</strong>
+          <span class="badge st-Pending" id="admPendingWalletCount">0 Pending</span>
+        </div>
+        <div id="adminWalletRequestsList"><div class="empty glass">Add Money রিকোয়েস্ট লোড হচ্ছে...</div></div>
+      </div>
+
+      <!-- Admin Tab 3: 6 Sections Products -->
       <div id="adminProductsView" style="display:none;">
         <div class="sec-filter-row" id="adminSectionFilterRow"></div>
 
@@ -843,7 +893,7 @@
         <div id="adminProductsList"></div>
       </div>
 
-      <!-- Admin Tab 3: Ad Photos (19:9 Banners) -->
+      <!-- Admin Tab 4: Ad Photos (19:9 Banners) -->
       <div id="adminAdsView" style="display:none;">
         <div class="card-box glass">
           <strong style="color:var(--gold); display:block; margin-bottom:6px;">19:9 Ad Banner Photo যুক্ত করুন</strong>
@@ -906,7 +956,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-    import { getDatabase, ref, set, update, remove, push, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+    import { getDatabase, ref, set, update, remove, push, onValue, runTransaction, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAyMApVJJixH5mismIRls4fGA5lH2s7KcY",
@@ -960,6 +1010,9 @@
     };
 
     let currentUser = null;
+    let walletBalance = 0;
+    let walletUnsubscribe = null;
+    let selectedPaymentMethod = "wallet"; // "wallet" | "bkash"
     let activeSection = "UID TOP UP";
     let adminActiveSection = "UID TOP UP";
     let selectedPkg = null;
@@ -971,6 +1024,45 @@
     let currentScreen = "home";
     let screenStack = ["home"];
     let ignoreNextPop = false;
+
+    function formatBdt(num) {
+      const n = Number(num || 0);
+      return Number.isInteger(n) ? `৳${n}` : `৳${n.toFixed(2)}`;
+    }
+
+    function updateWalletUI() {
+      const bal = Number(walletBalance || 0);
+      document.getElementById("headerBalance").textContent = formatBdt(bal);
+      document.getElementById("profBal").textContent = formatBdt(bal);
+      document.getElementById("payOptWalletBal").textContent = `ব্যালেন্স: ${formatBdt(bal)}`;
+      document.getElementById("topupWalletBalTxt").textContent = `৳${bal.toFixed(2)}`;
+
+      const statusEl = document.getElementById("walletBalanceStatus");
+      const pkgPrice = selectedPkg ? Number(selectedPkg.price || 0) : 0;
+      if (!currentUser) {
+        statusEl.style.color = "var(--pending)";
+        statusEl.textContent = "ওয়ালেট ব্যবহার করতে আগে Gmail দিয়ে লগইন করুন।";
+      } else if (selectedPkg && bal < pkgPrice) {
+        statusEl.style.color = "var(--danger)";
+        statusEl.textContent = `আপনার ওয়ালেটে পর্যাপ্ত টাকা নেই (প্রয়োজন ৳${pkgPrice})। Add Money করুন বা bKash সিলেক্ট করুন।`;
+      } else {
+        statusEl.style.color = "var(--success)";
+        statusEl.textContent = "ওয়ালেটে যথেষ্ট ব্যালেন্স আছে। Confirm Order চাপলে টাকা কেটে নেওয়া হবে।";
+      }
+    }
+
+    window.selectPaymentMethod = (method) => {
+      selectedPaymentMethod = method;
+      const isWallet = method === "wallet";
+      document.getElementById("payOptWallet").classList.toggle("active", isWallet);
+      document.getElementById("payOptBkash").classList.toggle("active", !isWallet);
+      document.getElementById("walletPayBox").style.display = isWallet ? "block" : "none";
+      document.getElementById("bkashPayBox").style.display = isWallet ? "none" : "block";
+
+      document.getElementById("senderNumber").required = !isWallet;
+      document.getElementById("trxId").required = !isWallet;
+      updateWalletUI();
+    };
 
     // Bubbles
     const bBg = document.getElementById("bubbleBg");
@@ -987,7 +1079,7 @@
     window.showToast = (msg) => {
       const t = document.getElementById("toast");
       t.textContent = msg; t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2500);
+      setTimeout(() => t.classList.remove("show"), 2600);
     };
 
     window.copyText = (txt) => {
@@ -1082,23 +1174,26 @@
       document.getElementById("topupSectionSub").textContent = isFc
         ? "EA Sports FC Mobile • UID Top-Up"
         : "Free Fire BD Server • UID Top-Up";
+      selectPaymentMethod("wallet");
       renderPackages();
       navigateTo("topup");
     };
 
     window.switchAdminTab = (tab) => {
       document.getElementById("adminOrdersView").style.display = tab === "orders" ? "block" : "none";
+      document.getElementById("adminWalletView").style.display = tab === "wallet" ? "block" : "none";
       document.getElementById("adminProductsView").style.display = tab === "products" ? "block" : "none";
       document.getElementById("adminAdsView").style.display = tab === "ads" ? "block" : "none";
 
       document.getElementById("admTabOrdersBtn").className = tab === "orders" ? "btn btn-gold" : "btn btn-outline";
+      document.getElementById("admTabWalletBtn").className = tab === "wallet" ? "btn btn-gold" : "btn btn-outline";
       document.getElementById("admTabProdBtn").className = tab === "products" ? "btn btn-gold" : "btn btn-outline";
       document.getElementById("admTabAdsBtn").className = tab === "ads" ? "btn btn-gold" : "btn btn-outline";
 
-      ["admTabOrdersBtn", "admTabProdBtn", "admTabAdsBtn"].forEach(id => {
+      ["admTabOrdersBtn", "admTabWalletBtn", "admTabProdBtn", "admTabAdsBtn"].forEach(id => {
         const b = document.getElementById(id);
-        b.style.padding = "9px 8px";
-        b.style.fontSize = "12.5px";
+        b.style.padding = "8px 4px";
+        b.style.fontSize = "11.5px";
       });
     };
 
@@ -1270,6 +1365,7 @@
       if (!list.length) {
         grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">"${activeSection}" সেকশনে এখনো কোনো প্যাকেজ নেই।</div>`;
         document.getElementById("orderTotalTxt").textContent = "৳ 0.00";
+        updateWalletUI();
         return;
       }
       if (!selectedPkg || !list.some(p => p.id === selectedPkg.id)) selectedPkg = list[0];
@@ -1281,6 +1377,7 @@
         grid.appendChild(el);
       });
       document.getElementById("orderTotalTxt").textContent = `৳ ${Number(selectedPkg.price).toFixed(2)}`;
+      updateWalletUI();
     }
 
     // Render Products for the selected Admin Section
@@ -1318,9 +1415,62 @@
       showToast("প্যাকেজ ডিলিট হয়েছে!");
     };
 
+    // Admin Order / Add Money Status Change + Safe Wallet Balance Sync
     window.changeOrderStatus = async (orderId, newStatus) => {
+      const orderSnap = await get(ref(db, `orders/${orderId}`));
+      const order = orderSnap.val();
+      if (!order) return;
+
+      const prevStatus = order.status;
+      if (prevStatus === newStatus) return;
+
+      const amount = Number(order.price || 0);
+      const targetUid = order.userUid;
+
+      // Case 1: Add Money Request approved ("Complete") -> add amount to user's wallet
+      if (order.type === "wallet_add" && targetUid && amount > 0) {
+        if (prevStatus !== "Complete" && newStatus === "Complete") {
+          const txRes = await runTransaction(ref(db, `wallets/${targetUid}/balance`), (curr) => {
+            return Number(curr || 0) + amount;
+          });
+          if (!txRes.committed) {
+            showToast("ওয়ালেটে টাকা যোগ করা যায়নি, আবার চেষ্টা করুন।");
+            return;
+          }
+          showToast(`ওয়ালেটে ৳${amount} যোগ হয়েছে!`);
+        } else if (prevStatus === "Complete" && newStatus !== "Complete") {
+          await runTransaction(ref(db, `wallets/${targetUid}/balance`), (curr) => {
+            const next = Number(curr || 0) - amount;
+            return next < 0 ? 0 : next;
+          });
+          showToast(`ওয়ালেট থেকে ৳${amount} রিভার্স করা হয়েছে।`);
+        }
+      }
+
+      // Case 2: Wallet-paid product order cancelled -> refund amount back to user's wallet
+      if (order.type !== "wallet_add" && order.paymentMethod === "wallet" && targetUid && amount > 0) {
+        if (prevStatus !== "Cancel" && newStatus === "Cancel") {
+          await runTransaction(ref(db, `wallets/${targetUid}/balance`), (curr) => {
+            return Number(curr || 0) + amount;
+          });
+          showToast(`ওয়ালেটে ৳${amount} রিফান্ড করা হয়েছে!`);
+        } else if (prevStatus === "Cancel" && newStatus !== "Cancel") {
+          const txRes = await runTransaction(ref(db, `wallets/${targetUid}/balance`), (curr) => {
+            const next = Number(curr || 0) - amount;
+            if (next < 0) return;
+            return next;
+          });
+          if (!txRes.committed) {
+            showToast("কাস্টমারের ওয়ালেটে পর্যাপ্ত ব্যালেন্স না থাকায় স্ট্যাটাস বদলানো যায়নি।");
+            return;
+          }
+        }
+      }
+
       await update(ref(db, `orders/${orderId}`), { status: newStatus });
-      showToast(`Status: ${newStatus}`);
+      if (order.type !== "wallet_add") {
+        showToast(`Status: ${newStatus}`);
+      }
     };
 
     // Listen to Firebase /sections (each of the 6 sections stored separately)
@@ -1364,6 +1514,22 @@
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
+      if (walletUnsubscribe) {
+        walletUnsubscribe();
+        walletUnsubscribe = null;
+      }
+
+      if (user) {
+        const wRef = ref(db, `wallets/${user.uid}/balance`);
+        walletUnsubscribe = onValue(wRef, (snap) => {
+          walletBalance = Number(snap.val() || 0);
+          updateWalletUI();
+        });
+      } else {
+        walletBalance = 0;
+        updateWalletUI();
+      }
+
       const initial = user ? (user.displayName || user.email)[0].toUpperCase() : "G";
       document.getElementById("headerAvatar").textContent = initial;
       document.getElementById("profileBigAvatar").textContent = initial;
@@ -1375,53 +1541,112 @@
       renderOrders();
     });
 
-    // Submit Order
+    // Submit Top-Up Order (Wallet or bKash)
     document.getElementById("orderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) { showToast("অর্ডার করতে আগে Gmail দিয়ে লগইন করুন!"); navigateTo("profile"); return; }
       if (!selectedPkg) { showToast("আগে একটি প্যাকেজ সিলেক্ট করুন!"); return; }
 
+      const price = Number(selectedPkg.price || 0);
+      const playerUid = document.getElementById("playerUid").value.trim();
       const orderId = "MT" + Date.now();
-      await set(ref(db, `orders/${orderId}`), {
-        orderId,
-        userUid: currentUser.uid,
-        customerName: currentUser.displayName || "Customer",
-        customerEmail: currentUser.email,
-        section: activeSection,
-        packageName: selectedPkg.name,
-        price: Number(selectedPkg.price),
-        playerUid: document.getElementById("playerUid").value.trim(),
-        senderNumber: document.getElementById("senderNumber").value.trim(),
-        trxId: document.getElementById("trxId").value.trim(),
-        status: "Pending",
-        createdAt: new Date().toLocaleString("en-GB")
-      });
-      e.target.reset();
-      showToast("অর্ডার কনফার্ম হয়েছে!");
-      navigateTo("orders");
+
+      if (selectedPaymentMethod === "wallet") {
+        const txRes = await runTransaction(ref(db, `wallets/${currentUser.uid}/balance`), (curr) => {
+          const bal = Number(curr || 0);
+          if (bal < price) return;
+          return bal - price;
+        });
+
+        if (!txRes.committed) {
+          showToast(`ওয়ালেটে পর্যাপ্ত টাকা নেই! প্রয়োজন ৳${price}`);
+          return;
+        }
+
+        await set(ref(db, `orders/${orderId}`), {
+          orderId,
+          type: "product_order",
+          paymentMethod: "wallet",
+          userUid: currentUser.uid,
+          customerName: currentUser.displayName || "Customer",
+          customerEmail: currentUser.email,
+          section: activeSection,
+          packageName: selectedPkg.name,
+          price,
+          playerUid,
+          senderNumber: "WALLET",
+          trxId: "WALLET-PAID",
+          status: "Pending",
+          createdAt: new Date().toLocaleString("en-GB")
+        });
+
+        e.target.reset();
+        showToast(`ওয়ালেট থেকে ৳${price} কেটে অর্ডার কনফার্ম হয়েছে!`);
+        navigateTo("orders");
+      } else {
+        const senderNumber = document.getElementById("senderNumber").value.trim();
+        const trxId = document.getElementById("trxId").value.trim();
+        if (!senderNumber || !trxId) {
+          showToast("আপনার bKash নম্বর এবং TrxID দিন!");
+          return;
+        }
+
+        await set(ref(db, `orders/${orderId}`), {
+          orderId,
+          type: "product_order",
+          paymentMethod: "bkash",
+          userUid: currentUser.uid,
+          customerName: currentUser.displayName || "Customer",
+          customerEmail: currentUser.email,
+          section: activeSection,
+          packageName: selectedPkg.name,
+          price,
+          playerUid,
+          senderNumber,
+          trxId,
+          status: "Pending",
+          createdAt: new Date().toLocaleString("en-GB")
+        });
+
+        e.target.reset();
+        showToast("bKash অর্ডার কনফার্ম হয়েছে!");
+        navigateTo("orders");
+      }
     });
 
-    // Add Money Request
+    // Submit Add Money Request -> Goes to Admin Add Money Section
     document.getElementById("addMoneyForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) { showToast("আগে Gmail দিয়ে লগইন করুন!"); navigateTo("profile"); return; }
+
+      const amount = Number(document.getElementById("amAmount").value);
+      const senderNumber = document.getElementById("amSender").value.trim();
+      const trxId = document.getElementById("amTrx").value.trim();
+      if (!amount || amount < 10) {
+        showToast("সর্বনিম্ন ৳10 লিখুন!");
+        return;
+      }
+
       const reqId = "AM" + Date.now();
       await set(ref(db, `orders/${reqId}`), {
         orderId: reqId,
+        type: "wallet_add",
+        paymentMethod: "bkash",
         userUid: currentUser.uid,
         customerName: currentUser.displayName || "Customer",
         customerEmail: currentUser.email,
         section: "Wallet Add Money",
-        packageName: "Add Money",
-        price: Number(document.getElementById("amAmount").value),
+        packageName: "Add Money to Wallet",
+        price: amount,
         playerUid: "WALLET",
-        senderNumber: document.getElementById("amSender").value.trim(),
-        trxId: document.getElementById("amTrx").value.trim(),
+        senderNumber,
+        trxId,
         status: "Pending",
         createdAt: new Date().toLocaleString("en-GB")
       });
+
       e.target.reset();
-      showToast("Add Money রিকোয়েস্ট পাঠানো হয়েছে!");
+      showToast("Add Money রিকোয়েস্ট অ্যাডমিনের কাছে পাঠানো হয়েছে!");
       navigateTo("orders");
     });
 
@@ -1432,11 +1657,12 @@
       renderLiveDeliveries();
       renderOrders();
       renderAdminOrders();
+      renderAdminWalletRequests();
     });
 
     function renderLiveDeliveries() {
       const el = document.getElementById("liveDeliveriesList");
-      const top = allOrdersCache.slice(0, 5);
+      const top = allOrdersCache.filter(o => o.type !== "wallet_add").slice(0, 5);
       if (!top.length) { el.innerHTML = `<div class="empty">এখনো কোনো ডেলিভারি নেই</div>`; return; }
       el.innerHTML = top.map(o => `
         <div class="delivery-row">
@@ -1461,7 +1687,9 @@
       const done = mine.filter(o => o.status === "Complete").length;
       const wait = mine.filter(o => o.status === "Pending" || o.status === "Processing").length;
       const hold = mine.filter(o => o.status === "Hold").length;
-      const spent = mine.filter(o => o.status === "Complete").reduce((s, o) => s + Number(o.price || 0), 0);
+      const spent = mine
+        .filter(o => o.type !== "wallet_add" && (o.status === "Complete" || o.paymentMethod === "wallet"))
+        .reduce((s, o) => s + Number(o.price || 0), 0);
 
       document.getElementById("orderCountTxt").textContent = `${mine.length} orders`;
       document.getElementById("stTotal").textContent = mine.length;
@@ -1476,10 +1704,11 @@
         const s1 = true;
         const s2 = ["Processing", "Complete"].includes(o.status);
         const s3 = o.status === "Complete";
+        const payLabel = o.paymentMethod === "wallet" ? "Wallet" : "bKash";
         return `
         <div class="card-box glass">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <strong style="font-size:12px; color:var(--muted);">${o.orderId} • ${o.section || ""}</strong>
+            <strong style="font-size:12px; color:var(--muted);">${o.orderId} • ${o.section || ""} (${payLabel})</strong>
             <span class="badge st-${o.status}">${o.status}</span>
           </div>
           <div style="display:flex; justify-content:space-between; font-size:14px;">
@@ -1501,27 +1730,67 @@
 
     function renderAdminOrders() {
       const wrap = document.getElementById("adminOrdersList");
-      if (!allOrdersCache.length) { wrap.innerHTML = `<div class="empty glass">কোনো অর্ডার নেই</div>`; return; }
-      wrap.innerHTML = allOrdersCache.map(o => `
+      const productOrders = allOrdersCache.filter(o => o.type !== "wallet_add");
+      if (!productOrders.length) { wrap.innerHTML = `<div class="empty glass">কোনো অর্ডার নেই</div>`; return; }
+      wrap.innerHTML = productOrders.map(o => {
+        const tagText = o.paymentMethod === "wallet" ? "PAID VIA WALLET" : "PAID VIA BKASH";
+        return `
         <div class="card-box glass">
-          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-            <strong style="font-size:12.5px; color:var(--gold);">#${o.orderId}</strong>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+            <strong style="font-size:12.5px; color:var(--gold);">#${o.orderId} • ${tagText}</strong>
             <span class="badge st-${o.status}">${o.status}</span>
           </div>
           <div style="font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:8px;">
             <strong style="color:var(--text);">${o.section || ""} — ${o.packageName} (৳${o.price})</strong><br>
             UID: <strong>${o.playerUid}</strong> • bKash: ${o.senderNumber} • Trx: ${o.trxId}<br>
-            Email: ${o.customerEmail || ""}
+            Customer: ${o.customerName || ""} (${o.customerEmail || ""})
           </div>
           <select onchange="changeOrderStatus('${o.orderId}', this.value)" style="width:100%; padding:8px; border-radius:10px; background:#090806; color:var(--gold); border:1px solid var(--border);">
             ${["Pending","Processing","Hold","Complete","Cancel"].map(st => `<option value="${st}" ${o.status===st?'selected':''}>${st}</option>`).join("")}
           </select>
-        </div>`).join("");
+        </div>`;
+      }).join("");
+    }
+
+    function renderAdminWalletRequests() {
+      const wrap = document.getElementById("adminWalletRequestsList");
+      const walletReqs = allOrdersCache.filter(o => o.type === "wallet_add");
+      const pendingCount = walletReqs.filter(r => r.status === "Pending").length;
+      const badgeEl = document.getElementById("admPendingWalletCount");
+      if (badgeEl) badgeEl.textContent = `${pendingCount} Pending`;
+
+      if (!walletReqs.length) {
+        wrap.innerHTML = `<div class="empty glass">এখনো কোনো Add Money রিকোয়েস্ট আসেনি।</div>`;
+        return;
+      }
+
+      wrap.innerHTML = walletReqs.map(r => `
+        <div class="card-box glass">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+            <strong style="font-size:12.5px; color:var(--gold);">#${r.orderId} • ৳${r.price}</strong>
+            <span class="badge st-${r.status}">${r.status}</span>
+          </div>
+          <div style="font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:10px;">
+            Customer: <strong style="color:var(--text);">${r.customerName || "Customer"}</strong> (${r.customerEmail || ""})<br>
+            bKash: <strong>${r.senderNumber}</strong> • TrxID: <strong>${r.trxId}</strong><br>
+            Time: ${r.createdAt || ""}
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-success" style="flex:1; padding:8px 10px; font-size:12.5px;" onclick="changeOrderStatus('${r.orderId}', 'Complete')">
+              Approve (+৳${r.price})
+            </button>
+            <button type="button" class="btn btn-danger" style="flex:1; padding:8px 10px; font-size:12.5px;" onclick="changeOrderStatus('${r.orderId}', 'Cancel')">
+              Reject
+            </button>
+          </div>
+        </div>
+      `).join("");
     }
 
     try { history.replaceState({ screen: "home" }, "", "#home"); } catch (_) {}
     renderAdminSectionFilter();
     renderPackages();
+    updateWalletUI();
   </script>
 </body>
 </html>
