@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Mirsa Topup — Mirajul Islam Game Shop</title>
-  <meta name="description" content="Mirsa Topup — Instant Free Fire UID Top Up, Weekly/Monthly, Weekly Lite, FC Point, FC Silver and 2x Offer FC shop.">
-  <meta name="keywords" content="Mirsa Topup, Free Fire Top Up, UID Top Up, Weekly Monthly, FC Point, FC Silver, FC Mobile Top Up">
+  <meta name="description" content="Mirsa Topup — Instant Free Fire UID Top Up, Weekly/Monthly, Weekly Lite, FC Point, FC Silver, 2x Offer FC, TikTok Coin, Facebook Followers & Reaction.">
+  <meta name="keywords" content="Mirsa Topup, Free Fire Top Up, UID Top Up, Weekly Monthly, FC Point, FC Silver, FC Mobile Top Up, TikTok Coin, Facebook Followers, Facebook Reaction">
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="xnmsOHeBRpsFvzh9Yw56Lri8U66X4-djiAAoZb1SgDw" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -154,12 +154,7 @@
       justify-content: center;
       background: #080705;
     }
-    .ad-ratio-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .ad-ratio-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .ad-fallback-content {
       padding: 20px 14px; text-align: center; min-height: 150px;
       display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -307,6 +302,7 @@
     .btn {
       border: none; border-radius: 12px; padding: 11px 16px; cursor: pointer;
       font-family: 'Hind Siliguri', sans-serif; font-weight: 700; font-size: 14px; transition: 0.18s;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
     .btn:active { transform: scale(0.97); }
     .btn-gold {
@@ -316,12 +312,32 @@
     .btn-success {
       background: rgba(34, 197, 94, 0.2); color: var(--success); border: 1px solid rgba(34, 197, 94, 0.5);
     }
+    .btn-whatsapp-green {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #ffffff;
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+      border: 1px solid rgba(134, 239, 172, 0.45);
+    }
     .btn-outline {
       background: rgba(255, 210, 76, 0.08); color: var(--gold); border: 1px solid var(--border);
     }
     .btn-danger {
       background: rgba(239, 68, 68, 0.16); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.45);
     }
+
+    .offer-service-list {
+      display: flex; flex-direction: column; gap: 8px; margin: 10px 0 14px;
+    }
+    .offer-service-item {
+      padding: 10px 12px; border-radius: 12px;
+      background: rgba(255, 210, 76, 0.07);
+      border: 1px solid rgba(255, 210, 76, 0.22);
+      font-size: 12.8px; line-height: 1.5; color: var(--text);
+    }
+    .offer-service-item strong { color: var(--gold); display: block; margin-bottom: 2px; }
 
     .pay-box {
       padding: 11px 12px; border-radius: 12px; margin-bottom: 12px;
@@ -333,7 +349,7 @@
     .stats-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
     .stat-mini { padding: 10px 6px; text-align: center; }
     .stat-mini small { display: block; font-size: 10px; color: var(--muted); }
-    .stat-mini strong { font-size: 16px; color: var(--gold); }
+    .stat-mini strong { font-size: 15px; color: var(--gold); }
 
     /* Progress Bar inside Order Card */
     .progress-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
@@ -341,21 +357,96 @@
     .prog-step.done { background: var(--gold); }
     .prog-labels { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); margin-top: 4px; }
 
-    /* Profile Rank Grid */
-    .rank-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-    .rank-card { padding: 12px 6px; text-align: center; border-radius: 14px; background: rgba(12, 11, 8, 0.8); border: 1px solid var(--border); }
-    .rank-card.active { border-color: var(--gold); background: rgba(255, 210, 76, 0.14); }
+    /* Profile Rank Hero & Journey */
+    .rank-hero-card {
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 210, 76, 0.26), rgba(212, 148, 26, 0.08) 52%, rgba(12, 10, 6, 0.96) 100%);
+      border: 1px solid rgba(255, 210, 76, 0.42);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 236, 179, 0.2);
+      text-align: center;
+    }
+    .rank-emblem-row {
+      display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px;
+    }
+    .rank-emblem {
+      width: 66px; height: 66px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: linear-gradient(145deg, rgba(255, 226, 133, 0.22), rgba(20, 15, 6, 0.95));
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 22px rgba(255, 210, 76, 0.28);
+    }
+    .rank-level-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: rgba(255, 210, 76, 0.14); border: 1px solid var(--border); color: var(--gold);
+    }
+    .rank-sub-label { font-size: 11px; letter-spacing: 1.4px; color: var(--muted); text-transform: uppercase; }
+    .rank-name-big {
+      font-family: 'Cinzel', serif; font-size: 26px; font-weight: 800; margin: 2px 0;
+      background: linear-gradient(90deg, #fff2bf, #ffd24c, #d4941a);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .rank-desc { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+    .rank-progress-meta {
+      display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text); margin-bottom: 6px;
+    }
+    .rank-bar-track {
+      width: 100%; height: 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12); overflow: hidden; margin-bottom: 8px;
+    }
+    .rank-bar-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #d4941a, #ffe58f);
+      transition: width 0.35s ease;
+    }
+    .rank-next-note { font-size: 12px; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+    .rank-perk-box {
+      text-align: left; padding: 12px 13px; border-radius: 15px;
+      background: rgba(8, 7, 5, 0.72); border: 1px solid rgba(255, 210, 76, 0.25);
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .rank-perk-icon {
+      min-width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      background: rgba(255, 210, 76, 0.15); border: 1px solid var(--border);
+    }
+    .rank-perk-box strong { display: block; font-size: 13px; color: var(--gold); margin-bottom: 2px; }
+    .rank-perk-box p { font-size: 11.8px; color: var(--muted); line-height: 1.45; }
 
-    /* Admin Tabs & 6-Section Pills */
+    .journey-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .journey-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 12px; border-radius: 14px;
+      background: rgba(11, 10, 7, 0.84); border: 1px solid rgba(255, 210, 76, 0.18);
+    }
+    .journey-item.current {
+      border-color: var(--gold); background: rgba(255, 210, 76, 0.14);
+    }
+    .journey-item.unlocked { border-color: rgba(34, 197, 94, 0.35); }
+    .journey-left { display: flex; align-items: center; gap: 10px; }
+    .journey-badge-ico {
+      width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center;
+      background: rgba(255, 210, 76, 0.12); border: 1px solid var(--border);
+      font-weight: 800; font-size: 12px; color: var(--gold);
+    }
+    .journey-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .j-current { background: rgba(255, 210, 76, 0.22); color: var(--gold); border: 1px solid var(--gold); }
+    .j-unlocked { background: rgba(34, 197, 94, 0.16); color: var(--success); border: 1px solid rgba(34, 197, 94, 0.4); }
+    .j-locked { background: rgba(255, 255, 255, 0.06); color: var(--muted); border: 1px solid rgba(255, 255, 255, 0.12); }
+
+    /* Admin Tabs & Section Pills */
     .admin-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 12px; }
     .sec-filter-row {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px;
     }
     .sec-pill-btn {
-      padding: 8px 10px; border-radius: 11px; font-size: 12px; font-weight: 700;
+      padding: 8px 6px; border-radius: 11px; font-size: 11px; font-weight: 700;
       cursor: pointer; border: 1px solid var(--border);
       background: rgba(14, 12, 8, 0.8); color: var(--muted);
-      font-family: 'Hind Siliguri', sans-serif;
+      font-family: 'Hind Siliguri', sans-serif; line-height: 1.25;
     }
     .sec-pill-btn.active {
       background: linear-gradient(135deg, #ffe07d, #d4941a);
@@ -451,7 +542,7 @@
         <svg class="gold-svg" style="min-width:18px;height:18px;" viewBox="0 0 24 24">
           <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>
         </svg>
-        <span>২৪/৭ ফাস্ট UID ডেলিভারি চালু! অর্ডার করতে Gmail লগইন আবশ্যক।</span>
+        <span>২৪/৭ ফাস্ট UID ও Social Boost ডেলিভারি চালু! অর্ডার করতে Gmail লগইন আবশ্যক।</span>
       </div>
 
       <!-- Large 19:9 Ad & Contact Box -->
@@ -467,7 +558,7 @@
             <div class="hero-badges">
               <span class="hero-tag">Free Fire BD</span>
               <span class="hero-tag">FC Mobile</span>
-              <span class="hero-tag">24/7 Support</span>
+              <span class="hero-tag">TikTok &amp; FB Boost</span>
             </div>
           </div>
           <div id="adSlidesTrack"></div>
@@ -541,7 +632,40 @@
         </div>
       </div>
 
-      <!-- 3rd: Kivabe Order Korben -->
+      <!-- 3rd: SOCIAL BOOST Box (3 Independent Sections) -->
+      <div class="sec-head">
+        <h3>SOCIAL BOOST</h3>
+        <span>3 items</span>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card glass" onclick="openSection('TikTok Coin')">
+          <span class="cat-badge">NEW</span>
+          <div class="cat-icon">
+            <svg class="gold-svg" style="width:24px;height:24px;" viewBox="0 0 24 24">
+              <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+            </svg>
+          </div>
+          <div class="cat-title">TikTok Coin</div>
+        </div>
+        <div class="cat-card glass" onclick="openSection('Facebook Followers')">
+          <div class="cat-icon">
+            <svg class="gold-svg" style="width:24px;height:24px;" viewBox="0 0 24 24">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="cat-title">Facebook Followers</div>
+        </div>
+        <div class="cat-card glass" onclick="openSection('Facebook Reaction')">
+          <div class="cat-icon">
+            <svg class="gold-svg" style="width:24px;height:24px;" viewBox="0 0 24 24">
+              <path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>
+            </svg>
+          </div>
+          <div class="cat-title">Facebook Reaction</div>
+        </div>
+      </div>
+
+      <!-- 4th: Kivabe Order Korben -->
       <div class="guide-card glass">
         <div class="sec-head" style="margin-top:0;">
           <h3>কীভাবে অর্ডার করবেন?</h3>
@@ -565,7 +689,7 @@
           <span class="g-num">৩</span>
           <div class="g-text">
             <strong>প্যাকেজ সিলেক্ট করে Wallet বা bKash বেছে নিন</strong>
-            <p>পছন্দের প্যাকেজ ও Player UID দিয়ে <strong>Wallet</strong> (ব্যালেন্স থাকলে অটো টাকা কাটবে) অথবা <strong>bKash Send Money</strong> থেকে Confirm Order চাপুন।</p>
+            <p>পছন্দের প্যাকেজ ও UID/Link দিয়ে <strong>Wallet</strong> অথবা <strong>bKash Send Money</strong> থেকে Confirm Order চাপুন।</p>
           </div>
         </div>
         <div class="guide-step">
@@ -577,7 +701,7 @@
         </div>
       </div>
 
-      <!-- 4th: Live Deliveries -->
+      <!-- 5th: Live Deliveries -->
       <div class="live-card glass">
         <div class="sec-head" style="margin-top:0;">
           <h3>Live Deliveries</h3>
@@ -627,7 +751,7 @@
             <div><strong>Account Information</strong></div>
           </div>
           <div class="field">
-            <label>Player ID / UID *</label>
+            <label id="playerUidLabel">Player ID / UID *</label>
             <input type="text" id="playerUid" placeholder="Enter Player UID" required />
           </div>
         </div>
@@ -649,7 +773,6 @@
             </button>
           </div>
 
-          <!-- Wallet Payment Box -->
           <div id="walletPayBox" class="pay-box" style="border-style:solid; background:rgba(255,210,76,0.1);">
             <div>বর্তমান ওয়ালেট ব্যালেন্স: <strong id="topupWalletBalTxt" style="color:var(--gold);">৳0.00</strong></div>
             <div id="walletBalanceStatus" style="font-size:12px; color:var(--muted); margin-top:3px;">
@@ -657,7 +780,6 @@
             </div>
           </div>
 
-          <!-- bKash Payment Fields -->
           <div id="bkashPayBox" style="display:none;">
             <div class="pay-box">
               Send Money করুন: <strong style="color:var(--gold);">01883536835</strong>
@@ -745,9 +867,44 @@
         <button class="btn btn-gold" style="width:100%;" onclick="openSection('UID TOP UP')">Order Now</button>
       </div>
       <div class="card-box glass">
-        <strong style="color:var(--gold); font-size:15px;">2x Offer FC — FC Mobile</strong>
-        <p style="font-size:13px; color:var(--muted); margin:4px 0 10px;">দ্রুত ও নিরাপদে FC Points টপ-আপ করুন।</p>
-        <button class="btn btn-outline" style="width:100%;" onclick="openSection('2x Offer FC')">Check 2x Offer FC</button>
+        <strong style="color:var(--gold); font-size:15px;">TikTok Coin &amp; FB Boost</strong>
+        <p style="font-size:13px; color:var(--muted); margin:4px 0 10px;">দ্রুত TikTok Coin, Facebook Followers ও Reaction নিন।</p>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
+          <button class="btn btn-outline" style="padding:8px 4px; font-size:11.5px;" onclick="openSection('TikTok Coin')">TikTok Coin</button>
+          <button class="btn btn-outline" style="padding:8px 4px; font-size:11.5px;" onclick="openSection('Facebook Followers')">FB Followers</button>
+          <button class="btn btn-outline" style="padding:8px 4px; font-size:11.5px;" onclick="openSection('Facebook Reaction')">FB Reaction</button>
+        </div>
+      </div>
+
+      <!-- Custom App/Website & FB Recovery Special Box -->
+      <div class="card-box glass" style="border-color:rgba(255,210,76,0.45); background:linear-gradient(155deg, rgba(255,210,76,0.12), rgba(14,12,8,0.94));">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <strong style="color:var(--gold); font-size:16px;">VIP Custom Service &amp; Recovery</strong>
+          <span class="badge st-Complete">Direct WP</span>
+        </div>
+
+        <div class="offer-service-list">
+          <div class="offer-service-item">
+            <strong>১. কাস্টম App / Website বানিয়ে নিন</strong>
+            যেকোনো রকম App বা Website নিজের মতো ডিজাইন ও ফিচার অনুযায়ী কাস্টমাইজ করে বানিয়ে নিতে পারবেন (Game Top-up Shop, E-Commerce, Portfolio, Bot বা Business Web App)।
+          </div>
+          <div class="offer-service-item">
+            <strong>২. Facebook ID Suspend / Recovery সাপোর্ট</strong>
+            যেকোনো Facebook ID Suspend বা Disabled/Suspended Account Recovery করতে সরাসরি যোগাযোগ করুন। নিচে দেওয়া WhatsApp বাটনে ক্লিক করলে মেসেজ পাঠানো যাবে।
+          </div>
+        </div>
+
+        <a
+          class="btn btn-whatsapp-green"
+          href="https://wa.me/8801883536835?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Custom%20App%2FWebsite%20%E0%A6%85%E0%A6%A5%E0%A6%AC%E0%A6%BE%20Facebook%20ID%20Recovery%20%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AD%E0%A6%BF%E0%A6%B8%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A7%87%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%87%20%E0%A6%95%E0%A6%A5%E0%A6%BE%20%E0%A6%AC%E0%A6%B2%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg style="width:20px;height:20px;stroke:#ffffff;fill:none;stroke-width:2.2;" viewBox="0 0 24 24">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          WhatsApp (01883536835)
+        </a>
       </div>
     </section>
 
@@ -763,10 +920,61 @@
         </div>
       </div>
 
-      <div class="stats-4" style="grid-template-columns:repeat(3,1fr);">
-        <div class="stat-mini glass"><small>BALANCE</small><strong id="profBal">৳0</strong></div>
-        <div class="stat-mini glass"><small>TOTAL SPENT</small><strong id="profSpent">৳0</strong></div>
+      <!-- Rank Hero Card -->
+      <div class="rank-hero-card">
+        <div class="rank-emblem-row">
+          <div class="rank-emblem">
+            <svg class="gold-svg" style="width:34px;height:34px;" viewBox="0 0 24 24">
+              <path d="M12 2 4 6v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V6l-8-4Z"/>
+              <path d="m9.5 12 1.7 1.7 3.3-3.4"/>
+            </svg>
+          </div>
+          <span class="rank-level-pill" id="rankLevelPill">Level 1</span>
+        </div>
+        <div class="rank-sub-label">Current Rank</div>
+        <div class="rank-name-big" id="rankTitleBig">Bronze</div>
+        <div class="rank-desc" id="rankDescTxt">Start your journey from Bronze.</div>
+
+        <div class="rank-progress-meta">
+          <span id="rankRangeTxt">0 - 100 Tk</span>
+          <span id="rankPercentTxt">0%</span>
+        </div>
+        <div class="rank-bar-track">
+          <div class="rank-bar-fill" id="rankBarFill"></div>
+        </div>
+        <div class="rank-next-note" id="rankNextNote">Need only 101 Tk to unlock Silver</div>
+
+        <div class="rank-perk-box">
+          <div class="rank-perk-icon">
+            <svg class="gold-svg" style="width:18px;height:18px;" viewBox="0 0 24 24">
+              <path d="m12 3-1.9 5.8L4 10.7l6.1 1.9L12 18.4l1.9-5.8 6.1-1.9-6.1-1.9L12 3Z"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Unlock More Premium Products</strong>
+            <p>Top up or boost more to increase your Total Spend and Rank, then unlock low-rate packs, verified icons, and future VIP benefits.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Box Stats -->
+      <div class="stats-4">
         <div class="stat-mini glass"><small>ORDERS</small><strong id="profOrders">0</strong></div>
+        <div class="stat-mini glass"><small>TOTAL SPEND</small><strong id="profSpent">৳0</strong></div>
+        <div class="stat-mini glass"><small>WALLET</small><strong id="profBal">৳0</strong></div>
+        <div class="stat-mini glass"><small>RANK</small><strong id="profRankMini">Bronze</strong></div>
+      </div>
+
+      <!-- Rank Journey -->
+      <div class="card-box glass">
+        <div class="sec-head" style="margin:0 0 4px;">
+          <div>
+            <small style="font-size:10.5px; letter-spacing:1px; color:var(--muted); display:block;">RANK JOURNEY</small>
+            <h3 style="margin-top:2px;">Your Path</h3>
+          </div>
+          <span id="rankJourneyCount" style="color:var(--gold); font-weight:700;">1/8</span>
+        </div>
+        <div class="journey-list" id="rankJourneyList"></div>
       </div>
 
       <div class="card-box glass">
@@ -776,24 +984,6 @@
             <div id="supportPin" style="font-size:18px; letter-spacing:4px; font-weight:800; margin-top:2px;">------</div>
           </div>
           <button class="btn btn-outline" style="padding:6px 12px; font-size:12px;" onclick="copyText(document.getElementById('supportPin').textContent)">Copy</button>
-        </div>
-      </div>
-
-      <div class="card-box glass">
-        <strong style="font-size:13.5px; color:var(--gold);">My Bonus &amp; Level</strong>
-        <div class="rank-grid">
-          <div class="rank-card active">
-            <svg class="gold-svg" style="margin:0 auto 4px;" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/></svg>
-            <small>Bronze</small>
-          </div>
-          <div class="rank-card">
-            <svg class="gold-svg" style="margin:0 auto 4px;" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/></svg>
-            <small>Silver</small>
-          </div>
-          <div class="rank-card">
-            <svg class="gold-svg" style="margin:0 auto 4px;" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/></svg>
-            <small>Gold</small>
-          </div>
         </div>
       </div>
 
@@ -832,7 +1022,7 @@
           <button class="icon-btn" onclick="handleBack()">←</button>
           <div>
             <h3 style="color:var(--gold); font-size:17px;">Admin Dashboard</h3>
-            <small style="color:var(--muted);">Orders, Add Money Requests, 6 Sections &amp; Ads</small>
+            <small style="color:var(--muted);">Orders, Add Money Requests, 9 Sections &amp; Ads</small>
           </div>
         </div>
         <button class="btn btn-outline" style="padding:6px 10px; font-size:11.5px;" onclick="lockAdmin()">Lock</button>
@@ -845,12 +1035,10 @@
         <button class="btn btn-outline" style="padding:8px 4px; font-size:11.5px;" id="admTabAdsBtn" onclick="switchAdminTab('ads')">Ad Photos</button>
       </div>
 
-      <!-- Admin Tab 1: Game Topup Orders -->
       <div id="adminOrdersView">
         <div id="adminOrdersList"><div class="empty glass">অর্ডার লোড হচ্ছে...</div></div>
       </div>
 
-      <!-- Admin Tab 2: Dedicated Add Money Requests Section -->
       <div id="adminWalletView" style="display:none;">
         <div class="card-box glass" style="padding:10px 14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
           <strong style="font-size:13px; color:var(--gold);">Add Money Requests</strong>
@@ -859,7 +1047,6 @@
         <div id="adminWalletRequestsList"><div class="empty glass">Add Money রিকোয়েস্ট লোড হচ্ছে...</div></div>
       </div>
 
-      <!-- Admin Tab 3: 6 Sections Products -->
       <div id="adminProductsView" style="display:none;">
         <div class="sec-filter-row" id="adminSectionFilterRow"></div>
 
@@ -869,7 +1056,7 @@
           </strong>
           <form id="addProductForm">
             <div class="field">
-              <label>Section (৬টি সেকশন)</label>
+              <label>Section (৯টি সেকশন)</label>
               <select id="npSection">
                 <option value="UID TOP UP">UID TOP UP</option>
                 <option value="Weekly / Monthly">Weekly / Monthly</option>
@@ -877,11 +1064,14 @@
                 <option value="FC POINT">FC POINT</option>
                 <option value="FC SILVER">FC SILVER</option>
                 <option value="2x Offer FC">2x Offer FC</option>
+                <option value="TikTok Coin">TikTok Coin</option>
+                <option value="Facebook Followers">Facebook Followers</option>
+                <option value="Facebook Reaction">Facebook Reaction</option>
               </select>
             </div>
             <div class="field">
               <label>Package Name *</label>
-              <input type="text" id="npName" placeholder="যেমন: 115 Diamond" required />
+              <input type="text" id="npName" placeholder="যেমন: 115 Diamond / 100 Coins" required />
             </div>
             <div class="field">
               <label>Price (BDT) *</label>
@@ -893,7 +1083,6 @@
         <div id="adminProductsList"></div>
       </div>
 
-      <!-- Admin Tab 4: Ad Photos (19:9 Banners) -->
       <div id="adminAdsView" style="display:none;">
         <div class="card-box glass">
           <strong style="color:var(--gold); display:block; margin-bottom:6px;">19:9 Ad Banner Photo যুক্ত করুন</strong>
@@ -922,13 +1111,13 @@
   </div>
 
   <!-- WhatsApp Support FAB -->
-  <a class="support-fab" href="https://wa.me/22993828013" target="_blank" rel="noopener noreferrer" title="WhatsApp Support">
+  <a class="support-fab" href="https://wa.me/8801883536835" target="_blank" rel="noopener noreferrer" title="WhatsApp Support">
     <svg viewBox="0 0 24 24">
       <path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
     </svg>
   </a>
 
-  <!-- Bottom Floating Navigation with Golden SVG Icons -->
+  <!-- Bottom Floating Navigation -->
   <nav class="bottom-nav">
     <div class="nav-item active" data-screen="home" onclick="navigateTo('home')">
       <svg class="gold-svg" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -982,7 +1171,21 @@
       "Weekly Lite",
       "FC POINT",
       "FC SILVER",
-      "2x Offer FC"
+      "2x Offer FC",
+      "TikTok Coin",
+      "Facebook Followers",
+      "Facebook Reaction"
+    ];
+
+    const RANKS = [
+      { level: 1, name: "Bronze", min: 0, max: 100, label: "0 - 100 Tk", desc: "Start your journey from Bronze." },
+      { level: 2, name: "Silver", min: 101, max: 1000, label: "101 - 1,000 Tk", desc: "Regular buyer perks unlocked." },
+      { level: 3, name: "Gold", min: 1001, max: 5000, label: "1,001 - 5,000 Tk", desc: "Priority delivery & gold perks." },
+      { level: 4, name: "Platinum", min: 5001, max: 10000, label: "5,001 - 10,000 Tk", desc: "Enhanced rates & VIP queue." },
+      { level: 5, name: "Diamond", min: 10001, max: 25000, label: "10,001 - 25,000 Tk", desc: "Diamond tier privileges active." },
+      { level: 6, name: "Heroic", min: 25001, max: 50000, label: "25,001 - 50,000 Tk", desc: "Heroic supporter status." },
+      { level: 7, name: "Master", min: 50001, max: 100000, label: "50,001 - 100,000 Tk", desc: "Master tier exclusive offers." },
+      { level: 8, name: "Grand Master", min: 100001, max: Infinity, label: "100,000+ Tk", desc: "Top-tier Grand Master legend." }
     ];
 
     const defaultSectionProducts = {
@@ -1006,13 +1209,25 @@
       ],
       "2x Offer FC": [
         { id: "fc2x1", name: "2x Bonus FC Pack", price: 290 }
+      ],
+      "TikTok Coin": [
+        { id: "tt70", name: "70 TikTok Coins", price: 135 },
+        { id: "tt350", name: "350 TikTok Coins", price: 650 }
+      ],
+      "Facebook Followers": [
+        { id: "fbf500", name: "500 FB Followers", price: 190 },
+        { id: "fbf1000", name: "1000 FB Followers", price: 360 }
+      ],
+      "Facebook Reaction": [
+        { id: "fbr100", name: "100 FB Reactions", price: 45 },
+        { id: "fbr500", name: "500 FB Reactions", price: 180 }
       ]
     };
 
     let currentUser = null;
     let walletBalance = 0;
     let walletUnsubscribe = null;
-    let selectedPaymentMethod = "wallet"; // "wallet" | "bkash"
+    let selectedPaymentMethod = "wallet";
     let activeSection = "UID TOP UP";
     let adminActiveSection = "UID TOP UP";
     let selectedPkg = null;
@@ -1028,6 +1243,56 @@
     function formatBdt(num) {
       const n = Number(num || 0);
       return Number.isInteger(n) ? `৳${n}` : `৳${n.toFixed(2)}`;
+    }
+
+    function renderRankSystem(totalSpent) {
+      const spent = Number(totalSpent || 0);
+      let currentIdx = 0;
+      for (let i = 0; i < RANKS.length; i++) {
+        if (spent >= RANKS[i].min) currentIdx = i;
+      }
+      const rank = RANKS[currentIdx];
+      const nextRank = RANKS[currentIdx + 1] || null;
+
+      document.getElementById("rankLevelPill").textContent = `Level ${rank.level}`;
+      document.getElementById("rankTitleBig").textContent = rank.name;
+      document.getElementById("rankDescTxt").textContent = rank.desc;
+      document.getElementById("rankRangeTxt").textContent = rank.label;
+      document.getElementById("profRankMini").textContent = rank.name;
+      document.getElementById("rankJourneyCount").textContent = `${currentIdx + 1}/${RANKS.length}`;
+
+      let pct = 100;
+      let nextNote = "Maximum Rank Unlocked!";
+      if (nextRank) {
+        const span = Math.max(1, nextRank.min - rank.min);
+        pct = Math.max(1, Math.min(100, Math.round(((spent - rank.min) / span) * 100)));
+        const need = Math.max(1, Math.ceil(nextRank.min - spent));
+        nextNote = `Need only ${need} Tk to unlock ${nextRank.name}`;
+      }
+
+      document.getElementById("rankPercentTxt").textContent = `${pct}%`;
+      document.getElementById("rankBarFill").style.width = `${pct}%`;
+      document.getElementById("rankNextNote").textContent = nextNote;
+
+      document.getElementById("rankJourneyList").innerHTML = RANKS.map((r, idx) => {
+        const isCurrent = idx === currentIdx;
+        const isUnlocked = spent >= r.min;
+        const cls = isCurrent ? "current" : (isUnlocked ? "unlocked" : "");
+        const pillCls = isCurrent ? "j-current" : (isUnlocked ? "j-unlocked" : "j-locked");
+        const pillTxt = isCurrent ? "✓ Current" : (isUnlocked ? "Unlocked" : "Locked");
+        return `
+          <div class="journey-item ${cls}">
+            <div class="journey-left">
+              <div class="journey-badge-ico">L${r.level}</div>
+              <div>
+                <strong style="font-size:13.5px; color:${isCurrent ? 'var(--gold)' : 'var(--text)'};">${r.name}</strong>
+                <small style="display:block; font-size:11.5px; color:var(--muted);">${r.label}</small>
+              </div>
+            </div>
+            <span class="journey-pill ${pillCls}">${pillTxt}</span>
+          </div>
+        `;
+      }).join("");
     }
 
     function updateWalletUI() {
@@ -1064,7 +1329,6 @@
       updateWalletUI();
     };
 
-    // Bubbles
     const bBg = document.getElementById("bubbleBg");
     [26, 44, 62, 32, 54, 70, 38].forEach((sz, i) => {
       const b = document.createElement("div");
@@ -1097,14 +1361,11 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Navigation with Phone Back Button Support
     window.navigateTo = (name, fromPop = false) => {
       if (name === currentScreen) return;
       if (!fromPop) {
         screenStack.push(name);
-        try {
-          history.pushState({ screen: name }, "", "#" + name);
-        } catch (_) {}
+        try { history.pushState({ screen: name }, "", "#" + name); } catch (_) {}
       }
       applyScreenUI(name);
     };
@@ -1123,10 +1384,7 @@
     };
 
     window.addEventListener("popstate", (e) => {
-      if (ignoreNextPop) {
-        ignoreNextPop = false;
-        return;
-      }
+      if (ignoreNextPop) { ignoreNextPop = false; return; }
       if (screenStack.length > 1) {
         screenStack.pop();
         const prev = e.state?.screen || screenStack[screenStack.length - 1] || "home";
@@ -1137,9 +1395,8 @@
     });
 
     window.openAdminGate = () => {
-      if (adminUnlocked) {
-        navigateTo("admin");
-      } else {
+      if (adminUnlocked) navigateTo("admin");
+      else {
         document.getElementById("adminPassInput").value = "";
         navigateTo("admin-login");
       }
@@ -1165,15 +1422,32 @@
       }
     });
 
-    // Open a specific section (1 of 6) on Topup screen
     window.openSection = (secName) => {
       activeSection = secName;
       selectedPkg = null;
       document.getElementById("topupSectionTitle").textContent = secName;
+
       const isFc = ["FC POINT", "FC SILVER", "2x Offer FC"].includes(secName);
-      document.getElementById("topupSectionSub").textContent = isFc
-        ? "EA Sports FC Mobile • UID Top-Up"
-        : "Free Fire BD Server • UID Top-Up";
+      const isSocial = ["TikTok Coin", "Facebook Followers", "Facebook Reaction"].includes(secName);
+
+      if (isSocial) {
+        document.getElementById("topupSectionSub").textContent = "Social Boost • Fast Delivery";
+        document.getElementById("playerUidLabel").textContent = secName === "TikTok Coin"
+          ? "TikTok Username / Profile Link *"
+          : "Facebook Profile / Post Link *";
+        document.getElementById("playerUid").placeholder = secName === "TikTok Coin"
+          ? "যেমন: @username বা Profile Link"
+          : "যেমন: https://facebook.com/...";
+      } else if (isFc) {
+        document.getElementById("topupSectionSub").textContent = "EA Sports FC Mobile • UID Top-Up";
+        document.getElementById("playerUidLabel").textContent = "Player ID / UID *";
+        document.getElementById("playerUid").placeholder = "Enter FC Mobile UID";
+      } else {
+        document.getElementById("topupSectionSub").textContent = "Free Fire BD Server • UID Top-Up";
+        document.getElementById("playerUidLabel").textContent = "Player ID / UID *";
+        document.getElementById("playerUid").placeholder = "Enter Player UID";
+      }
+
       selectPaymentMethod("wallet");
       renderPackages();
       navigateTo("topup");
@@ -1197,7 +1471,6 @@
       });
     };
 
-    // Render 6 Section Buttons in Admin Products Tab
     function renderAdminSectionFilter() {
       const row = document.getElementById("adminSectionFilterRow");
       row.innerHTML = SECTIONS.map(sec => `
@@ -1221,7 +1494,6 @@
       renderAdminProducts();
     });
 
-    // Compress uploaded image so large phone photos fit cleanly in Firebase RTDB
     function compressImageFile(file, maxWidth = 950, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1244,7 +1516,6 @@
       });
     }
 
-    // 19:9 Ad Banners Slider Rendering
     function renderAdSlider() {
       const defaultBox = document.getElementById("adDefaultContent");
       const track = document.getElementById("adSlidesTrack");
@@ -1287,10 +1558,7 @@
       }
     }
 
-    window.setAdSlide = (idx) => {
-      currentAdIdx = idx;
-      renderAdSlider();
-    };
+    window.setAdSlide = (idx) => { currentAdIdx = idx; renderAdSlider(); };
 
     function renderAdminAds() {
       const wrap = document.getElementById("adminAdsList");
@@ -1323,7 +1591,6 @@
       const urlVal = document.getElementById("adUrlInput").value.trim();
       const fileInput = document.getElementById("adFileInput");
       const caption = document.getElementById("adCaptionInput").value.trim();
-
       let finalImage = urlVal;
 
       if (fileInput.files && fileInput.files[0]) {
@@ -1336,10 +1603,7 @@
         }
       }
 
-      if (!finalImage) {
-        showToast("একটি Image URL দিন অথবা ছবি সিলেক্ট করুন!");
-        return;
-      }
+      if (!finalImage) { showToast("একটি Image URL দিন অথবা ছবি সিলেক্ট করুন!"); return; }
 
       try {
         const newRef = push(ref(db, "ads"));
@@ -1357,7 +1621,6 @@
       showToast("Ad ছবি ডিলিট হয়েছে!");
     };
 
-    // Render Packages strictly for activeSection
     function renderPackages() {
       const grid = document.getElementById("pkgGrid");
       const list = sectionProductsMap[activeSection] || [];
@@ -1380,7 +1643,6 @@
       updateWalletUI();
     }
 
-    // Render Products for the selected Admin Section
     function renderAdminProducts() {
       const wrap = document.getElementById("adminProductsList");
       const list = sectionProductsMap[adminActiveSection] || [];
@@ -1415,7 +1677,6 @@
       showToast("প্যাকেজ ডিলিট হয়েছে!");
     };
 
-    // Admin Order / Add Money Status Change + Safe Wallet Balance Sync
     window.changeOrderStatus = async (orderId, newStatus) => {
       const orderSnap = await get(ref(db, `orders/${orderId}`));
       const order = orderSnap.val();
@@ -1427,38 +1688,25 @@
       const amount = Number(order.price || 0);
       const targetUid = order.userUid;
 
-      // Case 1: Add Money Request approved ("Complete") -> add amount to user's wallet
       if (order.type === "wallet_add" && targetUid && amount > 0) {
         if (prevStatus !== "Complete" && newStatus === "Complete") {
-          const txRes = await runTransaction(ref(db, `wallets/${targetUid}/balance`), (curr) => {
-            return Number(curr || 0) + amount;
-          });
-          if (!txRes.committed) {
-            showToast("ওয়ালেটে টাকা যোগ করা যায়নি, আবার চেষ্টা করুন।");
-            return;
-          }
+          const txRes = await runTransaction(ref(db, `wallets/${targetUid}/balance`), (curr) => Number(curr || 0) + amount);
+          if (!txRes.committed) { showToast("ওয়ালেটে টাকা যোগ করা যায়নি, আবার চেষ্টা করুন।"); return; }
           showToast(`ওয়ালেটে ৳${amount} যোগ হয়েছে!`);
         } else if (prevStatus === "Complete" && newStatus !== "Complete") {
-          await runTransaction(ref(db, `wallets/${targetUid}/balance`), (curr) => {
-            const next = Number(curr || 0) - amount;
-            return next < 0 ? 0 : next;
-          });
+          await runTransaction(ref(db, `wallets/${targetUid}/balance`), (curr) => Math.max(0, Number(curr || 0) - amount));
           showToast(`ওয়ালেট থেকে ৳${amount} রিভার্স করা হয়েছে।`);
         }
       }
 
-      // Case 2: Wallet-paid product order cancelled -> refund amount back to user's wallet
       if (order.type !== "wallet_add" && order.paymentMethod === "wallet" && targetUid && amount > 0) {
         if (prevStatus !== "Cancel" && newStatus === "Cancel") {
-          await runTransaction(ref(db, `wallets/${targetUid}/balance`), (curr) => {
-            return Number(curr || 0) + amount;
-          });
+          await runTransaction(ref(db, `wallets/${targetUid}/balance`), (curr) => Number(curr || 0) + amount);
           showToast(`ওয়ালেটে ৳${amount} রিফান্ড করা হয়েছে!`);
         } else if (prevStatus === "Cancel" && newStatus !== "Cancel") {
           const txRes = await runTransaction(ref(db, `wallets/${targetUid}/balance`), (curr) => {
             const next = Number(curr || 0) - amount;
-            if (next < 0) return;
-            return next;
+            return next < 0 ? undefined : next;
           });
           if (!txRes.committed) {
             showToast("কাস্টমারের ওয়ালেটে পর্যাপ্ত ব্যালেন্স না থাকায় স্ট্যাটাস বদলানো যায়নি।");
@@ -1468,27 +1716,21 @@
       }
 
       await update(ref(db, `orders/${orderId}`), { status: newStatus });
-      if (order.type !== "wallet_add") {
-        showToast(`Status: ${newStatus}`);
-      }
+      if (order.type !== "wallet_add") showToast(`Status: ${newStatus}`);
     };
 
-    // Listen to Firebase /sections (each of the 6 sections stored separately)
     onValue(ref(db, "sections"), (snap) => {
       const val = snap.val() || {};
       SECTIONS.forEach(sec => {
         const key = encodeURIComponent(sec);
-        if (val[key]) {
-          sectionProductsMap[sec] = Object.entries(val[key]).map(([k, v]) => ({ id: k, ...v }));
-        } else {
-          sectionProductsMap[sec] = defaultSectionProducts[sec] || [];
-        }
+        sectionProductsMap[sec] = val[key]
+          ? Object.entries(val[key]).map(([k, v]) => ({ id: k, ...v }))
+          : (defaultSectionProducts[sec] || []);
       });
       renderPackages();
       renderAdminProducts();
     });
 
-    // Add New Product to Selected Section
     document.getElementById("addProductForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) { showToast("আগে Gmail দিয়ে লগইন করুন!"); return; }
@@ -1503,7 +1745,6 @@
       showToast(`"${sec}" সেকশনে প্যাকেজ যুক্ত হয়েছে!`);
     });
 
-    // Google Login / Logout
     document.getElementById("loginBtn").onclick = async () => {
       try { await signInWithPopup(auth, provider); showToast("Gmail লগইন সফল!"); }
       catch (err) { showToast("Login error: " + err.message); }
@@ -1514,14 +1755,10 @@
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
-      if (walletUnsubscribe) {
-        walletUnsubscribe();
-        walletUnsubscribe = null;
-      }
+      if (walletUnsubscribe) { walletUnsubscribe(); walletUnsubscribe = null; }
 
       if (user) {
-        const wRef = ref(db, `wallets/${user.uid}/balance`);
-        walletUnsubscribe = onValue(wRef, (snap) => {
+        walletUnsubscribe = onValue(ref(db, `wallets/${user.uid}/balance`), (snap) => {
           walletBalance = Number(snap.val() || 0);
           updateWalletUI();
         });
@@ -1541,7 +1778,6 @@
       renderOrders();
     });
 
-    // Submit Top-Up Order (Wallet or bKash)
     document.getElementById("orderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) { showToast("অর্ডার করতে আগে Gmail দিয়ে লগইন করুন!"); navigateTo("profile"); return; }
@@ -1554,67 +1790,38 @@
       if (selectedPaymentMethod === "wallet") {
         const txRes = await runTransaction(ref(db, `wallets/${currentUser.uid}/balance`), (curr) => {
           const bal = Number(curr || 0);
-          if (bal < price) return;
-          return bal - price;
+          return bal < price ? undefined : bal - price;
         });
-
-        if (!txRes.committed) {
-          showToast(`ওয়ালেটে পর্যাপ্ত টাকা নেই! প্রয়োজন ৳${price}`);
-          return;
-        }
+        if (!txRes.committed) { showToast(`ওয়ালেটে পর্যাপ্ত টাকা নেই! প্রয়োজন ৳${price}`); return; }
 
         await set(ref(db, `orders/${orderId}`), {
-          orderId,
-          type: "product_order",
-          paymentMethod: "wallet",
-          userUid: currentUser.uid,
-          customerName: currentUser.displayName || "Customer",
-          customerEmail: currentUser.email,
-          section: activeSection,
-          packageName: selectedPkg.name,
-          price,
-          playerUid,
-          senderNumber: "WALLET",
-          trxId: "WALLET-PAID",
-          status: "Pending",
-          createdAt: new Date().toLocaleString("en-GB")
+          orderId, type: "product_order", paymentMethod: "wallet",
+          userUid: currentUser.uid, customerName: currentUser.displayName || "Customer",
+          customerEmail: currentUser.email, section: activeSection, packageName: selectedPkg.name,
+          price, playerUid, senderNumber: "WALLET", trxId: "WALLET-PAID",
+          status: "Pending", createdAt: new Date().toLocaleString("en-GB")
         });
-
         e.target.reset();
         showToast(`ওয়ালেট থেকে ৳${price} কেটে অর্ডার কনফার্ম হয়েছে!`);
         navigateTo("orders");
       } else {
         const senderNumber = document.getElementById("senderNumber").value.trim();
         const trxId = document.getElementById("trxId").value.trim();
-        if (!senderNumber || !trxId) {
-          showToast("আপনার bKash নম্বর এবং TrxID দিন!");
-          return;
-        }
+        if (!senderNumber || !trxId) { showToast("আপনার bKash নম্বর এবং TrxID দিন!"); return; }
 
         await set(ref(db, `orders/${orderId}`), {
-          orderId,
-          type: "product_order",
-          paymentMethod: "bkash",
-          userUid: currentUser.uid,
-          customerName: currentUser.displayName || "Customer",
-          customerEmail: currentUser.email,
-          section: activeSection,
-          packageName: selectedPkg.name,
-          price,
-          playerUid,
-          senderNumber,
-          trxId,
-          status: "Pending",
-          createdAt: new Date().toLocaleString("en-GB")
+          orderId, type: "product_order", paymentMethod: "bkash",
+          userUid: currentUser.uid, customerName: currentUser.displayName || "Customer",
+          customerEmail: currentUser.email, section: activeSection, packageName: selectedPkg.name,
+          price, playerUid, senderNumber, trxId,
+          status: "Pending", createdAt: new Date().toLocaleString("en-GB")
         });
-
         e.target.reset();
         showToast("bKash অর্ডার কনফার্ম হয়েছে!");
         navigateTo("orders");
       }
     });
 
-    // Submit Add Money Request -> Goes to Admin Add Money Section
     document.getElementById("addMoneyForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) { showToast("আগে Gmail দিয়ে লগইন করুন!"); navigateTo("profile"); return; }
@@ -1622,35 +1829,21 @@
       const amount = Number(document.getElementById("amAmount").value);
       const senderNumber = document.getElementById("amSender").value.trim();
       const trxId = document.getElementById("amTrx").value.trim();
-      if (!amount || amount < 10) {
-        showToast("সর্বনিম্ন ৳10 লিখুন!");
-        return;
-      }
+      if (!amount || amount < 10) { showToast("সর্বনিম্ন ৳10 লিখুন!"); return; }
 
       const reqId = "AM" + Date.now();
       await set(ref(db, `orders/${reqId}`), {
-        orderId: reqId,
-        type: "wallet_add",
-        paymentMethod: "bkash",
-        userUid: currentUser.uid,
-        customerName: currentUser.displayName || "Customer",
-        customerEmail: currentUser.email,
-        section: "Wallet Add Money",
-        packageName: "Add Money to Wallet",
-        price: amount,
-        playerUid: "WALLET",
-        senderNumber,
-        trxId,
-        status: "Pending",
-        createdAt: new Date().toLocaleString("en-GB")
+        orderId: reqId, type: "wallet_add", paymentMethod: "bkash",
+        userUid: currentUser.uid, customerName: currentUser.displayName || "Customer",
+        customerEmail: currentUser.email, section: "Wallet Add Money", packageName: "Add Money to Wallet",
+        price: amount, playerUid: "WALLET", senderNumber, trxId,
+        status: "Pending", createdAt: new Date().toLocaleString("en-GB")
       });
-
       e.target.reset();
       showToast("Add Money রিকোয়েস্ট অ্যাডমিনের কাছে পাঠানো হয়েছে!");
       navigateTo("orders");
     });
 
-    // Listen to Orders
     onValue(ref(db, "orders"), (snap) => {
       const val = snap.val() || {};
       allOrdersCache = Object.values(val).sort((a, b) => (b.orderId || "").localeCompare(a.orderId || ""));
@@ -1681,6 +1874,7 @@
       const wrap = document.getElementById("myOrdersList");
       if (!currentUser) {
         wrap.innerHTML = `<div class="empty glass">অর্ডার দেখতে Profile থেকে Gmail দিয়ে লগইন করুন।</div>`;
+        renderRankSystem(0);
         return;
       }
       const mine = allOrdersCache.filter(o => o.userUid === currentUser.uid);
@@ -1698,6 +1892,7 @@
       document.getElementById("stHold").textContent = hold;
       document.getElementById("profOrders").textContent = mine.length;
       document.getElementById("profSpent").textContent = `৳${spent}`;
+      renderRankSystem(spent);
 
       if (!mine.length) { wrap.innerHTML = `<div class="empty glass">আপনার এখনো কোনো অর্ডার নেই।</div>`; return; }
       wrap.innerHTML = mine.map(o => {
@@ -1716,7 +1911,7 @@
             <strong style="color:var(--gold);">৳${o.price}</strong>
           </div>
           <div style="font-size:12px; color:var(--muted); margin-top:4px;">
-            UID: ${o.playerUid} • TrxID: ${o.trxId}<br>${o.createdAt || ""}
+            Target: ${o.playerUid} • TrxID: ${o.trxId}<br>${o.createdAt || ""}
           </div>
           <div class="progress-track">
             <div class="prog-step ${s1 ? 'done' : ''}"></div>
@@ -1742,7 +1937,7 @@
           </div>
           <div style="font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:8px;">
             <strong style="color:var(--text);">${o.section || ""} — ${o.packageName} (৳${o.price})</strong><br>
-            UID: <strong>${o.playerUid}</strong> • bKash: ${o.senderNumber} • Trx: ${o.trxId}<br>
+            Target: <strong>${o.playerUid}</strong> • bKash: ${o.senderNumber} • Trx: ${o.trxId}<br>
             Customer: ${o.customerName || ""} (${o.customerEmail || ""})
           </div>
           <select onchange="changeOrderStatus('${o.orderId}', this.value)" style="width:100%; padding:8px; border-radius:10px; background:#090806; color:var(--gold); border:1px solid var(--border);">
@@ -1791,6 +1986,7 @@
     renderAdminSectionFilter();
     renderPackages();
     updateWalletUI();
+    renderRankSystem(0);
   </script>
 </body>
 </html>
