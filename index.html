@@ -9,8 +9,10 @@
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="xnmsOHeBRpsFvzh9Yw56Lri8U66X4-djiAAoZb1SgDw" />
   <link rel="canonical" href="https://mirsa-topup.bond/" />
+  <link rel="icon" type="image/png" href="https://files.catbox.moe/sc8kgr.png" />
   <meta property="og:title" content="Mirsa Topup — Mirajul Islam Game Shop" />
   <meta property="og:description" content="Instant Free Fire UID Top Up, Weekly/Monthly, FC Mobile, TikTok Coin, Facebook Followers & Reaction." />
+  <meta property="og:image" content="https://files.catbox.moe/sc8kgr.png" />
   <meta property="og:url" content="https://mirsa-topup.bond/" />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -492,6 +494,118 @@
       box-shadow: 0 0 16px var(--gold-glow);
     }
 
+    /* Floating 30s Auto-Hiding APK Install Banner */
+    .apk-banner {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(14px);
+      width: calc(100% - 24px);
+      max-width: 492px;
+      z-index: 29;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(24, 20, 12, 0.96), rgba(10, 9, 7, 0.96));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 210, 76, 0.48);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 236, 179, 0.16);
+      opacity: 0;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .apk-banner.show {
+      display: flex;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .apk-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .apk-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ffe58f, #d4941a);
+      border: 1px solid rgba(255, 210, 76, 0.55);
+      color: #090703;
+      font-weight: 800;
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+    }
+    .apk-icon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .apk-copy {
+      min-width: 0;
+    }
+    .apk-copy strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .apk-copy small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--gold);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    .apk-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .apk-install-btn {
+      border: none;
+      border-radius: 11px;
+      padding: 8px 13px;
+      cursor: pointer;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      background: linear-gradient(135deg, #ffe07d, #d4941a);
+      color: #090703;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(255, 210, 76, 0.28);
+    }
+    .apk-install-btn:active { transform: scale(0.96); }
+    .apk-close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
     /* Support Floating Button */
     .support-fab {
       position: fixed; right: 16px; bottom: 88px; z-index: 25;
@@ -499,7 +613,9 @@
       text-decoration: none;
       background: linear-gradient(135deg, #ffe285, #d4941a);
       box-shadow: 0 4px 18px rgba(255, 210, 76, 0.45);
+      transition: bottom 0.25s ease;
     }
+    body.apk-banner-open .support-fab { bottom: 158px; }
     .support-fab svg { width: 22px; height: 22px; stroke: #090703; fill: none; stroke-width: 2.1; }
 
     .toast {
@@ -1122,6 +1238,28 @@
       <path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
     </svg>
   </a>
+
+  <!-- 30s Auto-Hiding APK Install Banner -->
+  <div class="apk-banner" id="apkInstallBanner" role="dialog" aria-label="Install Mirsa Topup App">
+    <div class="apk-banner-left">
+      <div class="apk-icon-box">
+        <img src="https://files.catbox.moe/sc8kgr.png" alt="Mirsa Topup" onerror="this.remove(); this.parentElement.textContent='MT';" />
+      </div>
+      <div class="apk-copy">
+        <strong>Install Mirsa Topup App</strong>
+        <small id="apkCountdownText">Auto-hiding in 30s</small>
+      </div>
+    </div>
+    <div class="apk-actions">
+      <button type="button" class="apk-install-btn" id="apkInstallBtn">
+        <svg style="width:14px;height:14px;stroke:#090703;fill:none;stroke-width:2.4;" viewBox="0 0 24 24">
+          <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
+        </svg>
+        Install
+      </button>
+      <button type="button" class="apk-close-btn" id="apkCloseBtn" aria-label="Close">×</button>
+    </div>
+  </div>
 
   <!-- Bottom Floating Navigation -->
   <nav class="bottom-nav">
@@ -2026,6 +2164,89 @@
         </div>
       `).join("");
     }
+
+    // ============ 30s AUTO-HIDING APK INSTALL BANNER ============
+    const APK_DOWNLOAD_URL = "https://drive.google.com/uc?export=download&id=1Wmzl6u0XQmq2hKzS8XTaQtOz_Dscf6qL";
+    const AUTO_HIDE_SECONDS = 30;
+    let deferredInstallPrompt = null;
+    let apkCountdownInterval = null;
+
+    const apkBanner = document.getElementById("apkInstallBanner");
+    const apkCountdownText = document.getElementById("apkCountdownText");
+    const apkInstallBtn = document.getElementById("apkInstallBtn");
+    const apkCloseBtn = document.getElementById("apkCloseBtn");
+
+    function isInsideStandaloneApp() {
+      const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      const webview = /wv|WebView/i.test(navigator.userAgent || "");
+      return standalone || webview;
+    }
+
+    function hideApkBanner(saveDismiss = false) {
+      if (apkCountdownInterval) {
+        clearInterval(apkCountdownInterval);
+        apkCountdownInterval = null;
+      }
+      if (saveDismiss) sessionStorage.setItem("mirsa_apk_dismissed", "1");
+      apkBanner?.classList.remove("show");
+      document.body.classList.remove("apk-banner-open");
+    }
+
+    function startApkBanner() {
+      if (isInsideStandaloneApp()) return;
+      if (sessionStorage.getItem("mirsa_apk_dismissed") === "1") return;
+      if (apkCountdownInterval) return;
+
+      let remaining = AUTO_HIDE_SECONDS;
+      if (apkCountdownText) apkCountdownText.textContent = `Auto-hiding in ${remaining}s`;
+      apkBanner?.classList.add("show");
+      document.body.classList.add("apk-banner-open");
+
+      apkCountdownInterval = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          hideApkBanner(false);
+          return;
+        }
+        if (apkCountdownText) apkCountdownText.textContent = `Auto-hiding in ${remaining}s`;
+      }, 1000);
+    }
+
+    function triggerSamePageApkDownload(url) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.setAttribute("download", "Mirsa-Topup.apk");
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      startApkBanner();
+    });
+
+    apkInstallBtn?.addEventListener("click", async (e) => {
+      e.preventDefault();
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (outcome === "accepted") {
+          hideApkBanner(true);
+          showToast("অ্যাপ ইনস্টল হচ্ছে...");
+          return;
+        }
+      }
+      triggerSamePageApkDownload(APK_DOWNLOAD_URL);
+      showToast("Mirsa Topup APK ডাউনলোড শুরু হচ্ছে...");
+    });
+
+    apkCloseBtn?.addEventListener("click", () => hideApkBanner(true));
+
+    setTimeout(startApkBanner, 900);
 
     try { history.replaceState({ screen: "home" }, "", "#home"); } catch (_) {}
     renderAdminSectionFilter();
