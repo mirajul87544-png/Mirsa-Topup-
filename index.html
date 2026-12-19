@@ -8,6 +8,11 @@
   <meta name="keywords" content="Mirsa Topup, Free Fire Top Up, UID Top Up, Weekly Monthly, FC Point, FC Silver, FC Mobile Top Up, TikTok Coin, Facebook Followers, Facebook Reaction">
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="xnmsOHeBRpsFvzh9Yw56Lri8U66X4-djiAAoZb1SgDw" />
+  <link rel="canonical" href="https://mirsa-topup.bond/" />
+  <meta property="og:title" content="Mirsa Topup — Mirajul Islam Game Shop" />
+  <meta property="og:description" content="Instant Free Fire UID Top Up, Weekly/Monthly, FC Mobile, TikTok Coin, Facebook Followers & Reaction." />
+  <meta property="og:url" content="https://mirsa-topup.bond/" />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -914,8 +919,9 @@
         <div class="avatar-btn" id="profileBigAvatar" style="width:64px; height:64px; font-size:26px; margin:0 auto 10px;">G</div>
         <h3 id="profileName" style="color:var(--gold);">Guest User</h3>
         <p id="profileEmail" style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">অর্ডার করতে Gmail দিয়ে লগইন করুন</p>
-        <div style="display:flex; gap:8px; justify-content:center;">
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
           <button class="btn btn-gold" id="loginBtn">Gmail দিয়ে Login</button>
+          <button class="btn btn-outline" id="browserLoginBtn" onclick="openExternalAuthBrowser()">Browser-এ Login</button>
           <button class="btn btn-outline" id="logoutBtn" style="display:none;">Sign Out</button>
         </div>
       </div>
@@ -1144,7 +1150,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
     import { getDatabase, ref, set, update, remove, push, onValue, runTransaction, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
     const firebaseConfig = {
@@ -1161,6 +1167,7 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
     const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
 
     const ADMIN_PASS = "221133";
     let adminUnlocked = sessionStorage.getItem("mirsa_admin_ok") === "1";
@@ -1239,6 +1246,17 @@
     let currentScreen = "home";
     let screenStack = ["home"];
     let ignoreNextPop = false;
+
+    function isEmbeddedWebView() {
+      const ua = navigator.userAgent || "";
+      return /wv|WebView|(iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)|FBAN|FBAV|Instagram|Line|Telegram/i.test(ua);
+    }
+
+    window.openExternalAuthBrowser = () => {
+      const targetUrl = "https://mirsa-topup.bond/#profile";
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+      showToast("Chrome/Browser-এ লগইন করে অ্যাপে ফিরে আসুন");
+    };
 
     function formatBdt(num) {
       const n = Number(num || 0);
@@ -1745,10 +1763,36 @@
       showToast(`"${sec}" সেকশনে প্যাকেজ যুক্ত হয়েছে!`);
     });
 
+    getRedirectResult(auth).then((res) => {
+      if (res?.user) showToast("Gmail লগইন সফল!");
+    }).catch(() => {});
+
     document.getElementById("loginBtn").onclick = async () => {
-      try { await signInWithPopup(auth, provider); showToast("Gmail লগইন সফল!"); }
-      catch (err) { showToast("Login error: " + err.message); }
+      if (isEmbeddedWebView()) {
+        try {
+          await signInWithRedirect(auth, provider);
+          return;
+        } catch (_) {
+          openExternalAuthBrowser();
+          return;
+        }
+      }
+      try {
+        await signInWithPopup(auth, provider);
+        showToast("Gmail লগইন সফল!");
+      } catch (err) {
+        if (err?.code === "auth/popup-blocked" || err?.code === "auth/operation-not-supported-in-this-environment") {
+          try {
+            await signInWithRedirect(auth, provider);
+          } catch (rErr) {
+            showToast("Login error: " + rErr.message);
+          }
+        } else {
+          showToast("Login error: " + err.message);
+        }
+      }
     };
+
     document.getElementById("logoutBtn").onclick = async () => {
       await signOut(auth); showToast("Signed out");
     };
@@ -1773,6 +1817,7 @@
       document.getElementById("profileName").textContent = user ? (user.displayName || "User") : "Guest User";
       document.getElementById("profileEmail").textContent = user ? user.email : "অর্ডার করতে Gmail দিয়ে লগইন করুন";
       document.getElementById("loginBtn").style.display = user ? "none" : "inline-block";
+      document.getElementById("browserLoginBtn").style.display = user ? "none" : "inline-block";
       document.getElementById("logoutBtn").style.display = user ? "inline-block" : "none";
       document.getElementById("supportPin").textContent = user ? user.uid.slice(0, 6).toUpperCase() : "------";
       renderOrders();
