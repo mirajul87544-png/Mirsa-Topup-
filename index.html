@@ -165,6 +165,13 @@
     .sec-pill-btn { padding: 7px 6px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer; border: 1px solid var(--border); background: rgba(14, 12, 8, 0.85); color: var(--muted); font-family: 'Hind Siliguri', sans-serif; }
     .sec-pill-btn.active { background: linear-gradient(135deg, #ffe07d, #d4941a); color: #090703; }
 
+    .adm-order-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .adm-price-pill { padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #090703; background: linear-gradient(135deg, #ffe07d, #d4941a); white-space: nowrap; }
+    .adm-meta-grid { margin-top: 8px; padding: 9px 10px; border-radius: 12px; background: rgba(255, 210, 76, 0.06); border: 1px solid rgba(255, 210, 76, 0.16); font-size: 12px; line-height: 1.55; }
+    .adm-meta-row { display: flex; justify-content: space-between; gap: 8px; }
+    .adm-meta-lbl { color: var(--muted); flex-shrink: 0; }
+    .adm-meta-val { color: var(--text); font-weight: 600; text-align: right; word-break: break-all; }
+
     .apk-banner { position: fixed; left: 50%; bottom: 82px; transform: translateX(-50%); width: calc(100% - 24px); max-width: 492px; z-index: 28; display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 18px; background: rgba(248, 250, 252, 0.96); color: #111827; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); border: 1px solid rgba(225, 29, 72, 0.25); }
     .apk-banner.show { display: flex; }
     .apk-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -407,7 +414,13 @@
         <button class="btn btn-outline" id="tabApkBtn" onclick="switchAdminTab('apk')">APK &amp; Ads</button>
       </div>
 
-      <div id="admOrdersView"><div id="adminOrdersList"></div></div>
+      <div id="admOrdersView">
+        <div class="card-box glass" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;">
+          <small style="color:var(--muted);">পুরনো Complete অর্ডার Leaderboard-এ তুলুন:</small>
+          <button type="button" class="btn btn-outline" style="padding:6px 10px;font-size:12px;" onclick="syncAllLeaderboardFromOrders()">Sync LB</button>
+        </div>
+        <div id="adminOrdersList"></div>
+      </div>
       <div id="admWalletView" style="display:none;"><div id="adminWalletRequestsList"></div></div>
       <div id="admProductsView" style="display:none;">
         <div class="sec-filter-row" id="adminSectionFilterRow"></div>
@@ -643,6 +656,7 @@
     let selectedPkg = null;
     let allOrders = [];
     let allMembers = [];
+    let memberEmailByUid = new Map();
     let leaderboardRows = [];
     let leaderboardRange = "all";
     let adsList = [];
@@ -705,7 +719,7 @@
       document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.screen === name));
       window.scrollTo({ top: 0, behavior: "auto" });
       if (name === "leaderboard") renderLeaderboard();
-      if (name === "admin") renderAdminMembers();
+      if (name === "admin") { renderAdminMembers(); renderAdminOrders(); }
     }
 
     window.navigateTo = (name, fromPop = false) => {
@@ -756,6 +770,7 @@
         if (btn) btn.className = t === tab ? "btn btn-gold" : "btn btn-outline";
       });
       if (tab === "members") renderAdminMembers();
+      if (tab === "orders") renderAdminOrders();
     };
 
     function renderHomeSections() {
@@ -838,6 +853,42 @@
       if (!uid) return;
       return update(ref(db, `leaderboard/${uid}`), { uid, updatedAt: Date.now(), ...patch }).catch(() => {});
     }
+
+    async function recalculateAndSyncLeaderboard(uid, fallbackName = "") {
+      if (!uid) return;
+      const snap = await get(ref(db, "leaderboard/" + uid));
+      const prev = snap.val() || {};
+      const mine = allOrders.filter(o => o.userUid === uid && o.type !== "wallet_add" && o.status !== "Cancel" && (o.status === "Complete" || o.paymentMethod === "wallet"));
+      const spent = mine.reduce((sum, o) => sum + Number(o.price || 0), 0);
+      await update(ref(db, "leaderboard/" + uid), {
+        uid,
+        name: getDisplayName({ name: fallbackName || prev.name || "" }),
+        photo: prev.photo || "",
+        spent,
+        orders: mine.length,
+        updatedAt: Date.now()
+      });
+    }
+
+    window.syncAllLeaderboardFromOrders = async () => {
+      if (!currentUser || currentUser.uid !== ADMIN_UID) { showToast("Admin Gmail দিয়ে লগইন করুন!"); return; }
+      const snap = await get(ref(db, "orders"));
+      const ordersObj = snap.val() || {};
+      const map = new Map();
+      Object.values(ordersObj).forEach(o => {
+        if (!o?.userUid || o.type === "wallet_add" || o.status === "Cancel") return;
+        if (o.status !== "Complete" && o.paymentMethod !== "wallet") return;
+        const cur = map.get(o.userUid) || { uid: o.userUid, name: getDisplayName({ name: o.customerName }), spent: 0, orders: 0 };
+        cur.spent += Number(o.price || 0);
+        cur.orders += 1;
+        if (o.customerName) cur.name = getDisplayName({ name: o.customerName });
+        map.set(o.userUid, cur);
+      });
+      for (const row of map.values()) {
+        await update(ref(db, "leaderboard/" + row.uid), { uid: row.uid, name: row.name, spent: row.spent, orders: row.orders, updatedAt: Date.now() });
+      }
+      showToast(`${map.size} জনের Leaderboard আপডেট হয়েছে!`);
+    };
 
     onValue(ref(db, "leaderboard"), (snap) => {
       leaderboardRows = Object.values(snap.val() || {});
@@ -1008,18 +1059,25 @@
 
         if (user.uid === ADMIN_UID) {
           membersUnsub = onValue(ref(db, "members"), (snap) => {
-            allMembers = Object.values(snap.val() || {}).sort((a, b) => (a.lastLoginAt || 0) - (b.lastLoginAt || 0));
+            const raw = snap.val() || {};
+            memberEmailByUid = new Map();
+            allMembers = Object.values(raw).sort((a, b) => (a.lastLoginAt || 0) - (b.lastLoginAt || 0));
+            allMembers.forEach(m => { if (m?.uid) memberEmailByUid.set(m.uid, m.email || ""); });
             renderAdminMembers();
+            renderAdminOrders();
           }, () => {
             allMembers = [];
+            memberEmailByUid = new Map();
             renderAdminMembers();
           });
         } else {
           allMembers = [];
+          memberEmailByUid = new Map();
           renderAdminMembers();
         }
       } else {
         allMembers = [];
+        memberEmailByUid = new Map();
         renderAdminMembers();
       }
 
@@ -1069,11 +1127,15 @@
       await set(ref(db, `orders/${orderId}`), {
         orderId, type: "product_order", paymentMethod: selectedPayment, userUid: currentUser.uid,
         customerName: getDisplayName(currentUser),
+        customerEmail: currentUser.email || "",
         section: activeSection, packageName: pkgLabel, price, playerUid: document.getElementById("playerUid").value.trim(),
         senderNumber: selectedPayment === "wallet" ? "WALLET" : document.getElementById("senderNumber").value.trim(),
         trxId: selectedPayment === "wallet" ? "WALLET-PAID" : document.getElementById("trxId").value.trim(),
         status: "Pending", createdAtMs: nowMs, createdAt: new Date(nowMs).toLocaleString("en-GB")
       });
+      if (selectedPayment === "wallet") {
+        await recalculateAndSyncLeaderboard(currentUser.uid, getDisplayName(currentUser));
+      }
       e.target.reset(); showToast("অর্ডার কনফার্ম হয়েছে!"); navigateTo("orders");
     });
 
@@ -1081,7 +1143,13 @@
       e.preventDefault();
       if (!currentUser) { showToast("আগে Gmail দিয়ে লগইন করুন!"); navigateTo("profile"); return; }
       const nowMs = Date.now(), reqId = "AM" + nowMs;
-      await set(ref(db, `orders/${reqId}`), { orderId: reqId, type: "wallet_add", paymentMethod: "bkash", userUid: currentUser.uid, customerName: getDisplayName(currentUser), section: "Wallet Add Money", packageName: "Add Money", price: Number(document.getElementById("amAmount").value), playerUid: "WALLET", senderNumber: document.getElementById("amSender").value.trim(), trxId: document.getElementById("amTrx").value.trim(), status: "Pending", createdAtMs: nowMs, createdAt: new Date(nowMs).toLocaleString("en-GB") });
+      await set(ref(db, `orders/${reqId}`), {
+        orderId: reqId, type: "wallet_add", paymentMethod: "bkash", userUid: currentUser.uid,
+        customerName: getDisplayName(currentUser), customerEmail: currentUser.email || "",
+        section: "Wallet Add Money", packageName: "Add Money", price: Number(document.getElementById("amAmount").value),
+        playerUid: "WALLET", senderNumber: document.getElementById("amSender").value.trim(), trxId: document.getElementById("amTrx").value.trim(),
+        status: "Pending", createdAtMs: nowMs, createdAt: new Date(nowMs).toLocaleString("en-GB")
+      });
       e.target.reset(); showToast("Add Money রিকোয়েস্ট পাঠানো হয়েছে!"); navigateTo("orders");
     });
 
@@ -1094,6 +1162,7 @@
       const top = allOrders.filter(o => o.type !== "wallet_add").slice(0, 5);
       document.getElementById("liveDeliveriesList").innerHTML = top.length ? top.map(o => `<div class="delivery-row"><div><strong>${getDisplayName({ name: o.customerName })}</strong><br><small style="color:var(--muted);">${o.packageName} • ৳${o.price}</small></div><span class="badge st-${o.status}">${o.status}</span></div>`).join("") : `<div class="empty">কোনো ডেলিভারি নেই</div>`;
     }
+
     function renderOrders() {
       if (!currentUser) { renderRank(0); return; }
       const mine = allOrders.filter(o => o.userUid === currentUser.uid);
@@ -1111,21 +1180,53 @@
         return `<div class="card-box glass"><div style="display:flex;justify-content:space-between;"><strong>${o.orderId} • ${o.section}</strong><span class="badge st-${o.status}">${o.status}</span></div><div style="margin-top:4px;">${o.packageName} — <strong style="color:var(--gold);">৳${o.price}</strong></div><div class="progress-track"><div class="prog-step done"></div><div class="prog-step ${s2?"done":""}"></div><div class="prog-step ${s3?"done":""}"></div></div><div class="prog-labels"><span>Placed</span><span>Processing</span><span>Completed</span></div></div>`;
       }).join("") : `<div class="empty glass">কোনো অর্ডার নেই।</div>`;
     }
+
     function renderAdminOrders() {
-      document.getElementById("adminOrdersList").innerHTML = allOrders.filter(o => o.type !== "wallet_add").map(o => `<div class="card-box glass"><div><strong>#${o.orderId}</strong> • ${o.section} — ${o.packageName} (৳${o.price})</div><small style="color:var(--muted);">${o.playerUid} • ${o.customerName||"User"}</small><select onchange="setOrderStatus('${o.orderId}', this.value)" style="width:100%;margin-top:8px;padding:7px;border-radius:8px;background:#090806;color:var(--gold);">${["Pending","Processing","Hold","Complete","Cancel"].map(s => `<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></div>`).join("");
+      const list = allOrders.filter(o => o.type !== "wallet_add");
+      document.getElementById("adminOrdersList").innerHTML = list.length ? list.map(o => {
+        const email = (o.customerEmail || (o.userUid ? memberEmailByUid.get(o.userUid) : "") || "").trim();
+        const buyerLabel = email || (o.userUid ? `UID: ${o.userUid.slice(0, 10)}...` : "Gmail নেই");
+        const nameLabel = getDisplayName({ name: o.customerName, email });
+        const priceNum = Number(o.price || 0);
+        return `
+          <div class="card-box glass">
+            <div class="adm-order-top">
+              <div>
+                <div style="font-size:12px;color:var(--muted);">#${o.orderId} • ${o.createdAt || ""}</div>
+                <strong style="color:var(--gold);font-size:14px;">${o.section || "Order"}</strong>
+              </div>
+              <span class="adm-price-pill">৳${priceNum.toLocaleString("en-US")}</span>
+            </div>
+            <div class="adm-meta-grid">
+              <div class="adm-meta-row"><span class="adm-meta-lbl">প্রোডাক্ট:</span><span class="adm-meta-val">${o.packageName || "-"}</span></div>
+              <div class="adm-meta-row"><span class="adm-meta-lbl">টাকা:</span><span class="adm-meta-val" style="color:var(--gold);">৳${priceNum.toLocaleString("en-US")} (${o.paymentMethod === "wallet" ? "Wallet" : "bKash"})</span></div>
+              <div class="adm-meta-row"><span class="adm-meta-lbl">Gmail:</span><span class="adm-meta-val">${buyerLabel}</span></div>
+              <div class="adm-meta-row"><span class="adm-meta-lbl">নাম:</span><span class="adm-meta-val">${nameLabel}</span></div>
+              <div class="adm-meta-row"><span class="adm-meta-lbl">UID / Link:</span><span class="adm-meta-val">${o.playerUid || "-"}</span></div>
+              ${o.trxId && o.trxId !== "WALLET-PAID" ? `<div class="adm-meta-row"><span class="adm-meta-lbl">TrxID:</span><span class="adm-meta-val">${o.trxId}</span></div>` : ""}
+            </div>
+            <select onchange="setOrderStatus('${o.orderId}', this.value)" style="width:100%;margin-top:8px;padding:8px 10px;border-radius:10px;background:#090806;color:var(--gold);border:1px solid var(--border);font-family:'Hind Siliguri',sans-serif;font-weight:700;">
+              ${["Pending","Processing","Hold","Complete","Cancel"].map(s => `<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`).join("")}
+            </select>
+          </div>
+        `;
+      }).join("") : `<div class="empty glass">কোনো অর্ডার নেই।</div>`;
     }
+
     function renderAdminWallet() {
-      document.getElementById("adminWalletRequestsList").innerHTML = allOrders.filter(o => o.type === "wallet_add").map(r => `<div class="card-box glass"><div><strong>#${r.orderId} • ৳${r.price}</strong> (${r.status})</div><small style="color:var(--muted);">${r.customerName||"User"} • Trx: ${r.trxId}</small><div style="display:flex;gap:8px;margin-top:8px;"><button class="btn btn-success" style="flex:1;" onclick="setOrderStatus('${r.orderId}','Complete')">Approve</button><button class="btn btn-danger" style="flex:1;" onclick="setOrderStatus('${r.orderId}','Cancel')">Reject</button></div></div>`).join("");
+      document.getElementById("adminWalletRequestsList").innerHTML = allOrders.filter(o => o.type === "wallet_add").map(r => {
+        const email = (r.customerEmail || (r.userUid ? memberEmailByUid.get(r.userUid) : "") || "").trim();
+        return `<div class="card-box glass"><div><strong>#${r.orderId} • ৳${r.price}</strong> (${r.status})</div><small style="color:var(--muted);">${email || r.customerName || "User"} • Trx: ${r.trxId}</small><div style="display:flex;gap:8px;margin-top:8px;"><button class="btn btn-success" style="flex:1;" onclick="setOrderStatus('${r.orderId}','Complete')">Approve</button><button class="btn btn-danger" style="flex:1;" onclick="setOrderStatus('${r.orderId}','Cancel')">Reject</button></div></div>`;
+      }).join("");
     }
+
     window.setOrderStatus = async (orderId, nextStatus) => {
       const o = (await get(ref(db, `orders/${orderId}`))).val();
       if (!o || o.status === nextStatus) return;
       if (o.type === "wallet_add" && o.status !== "Complete" && nextStatus === "Complete" && o.userUid) await runTransaction(ref(db, `wallets/${o.userUid}/balance`), (c) => Number(c || 0) + Number(o.price || 0));
       await update(ref(db, `orders/${orderId}`), { status: nextStatus });
-      if (o.userUid && o.type !== "wallet_add" && nextStatus === "Complete") {
-        const userOrders = allOrders.filter(x => x.userUid === o.userUid && x.type !== "wallet_add" && (x.orderId === orderId || x.status === "Complete" || x.paymentMethod === "wallet") && x.status !== "Cancel");
-        const totalSpent = userOrders.reduce((sum, x) => sum + Number(x.price || 0), 0);
-        syncLeaderboardEntry(o.userUid, { name: getDisplayName({ name: o.customerName }), spent: totalSpent, orders: userOrders.length });
+      if (o.userUid && o.type !== "wallet_add") {
+        await recalculateAndSyncLeaderboard(o.userUid, o.customerName || "");
       }
       showToast(`Status: ${nextStatus}`);
     };
