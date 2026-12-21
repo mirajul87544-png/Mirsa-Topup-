@@ -16,7 +16,6 @@
       --border: rgba(255, 210, 76, 0.25);
       --gold: #ffd24c;
       --gold-deep: #d4941a;
-      --gold-glow: rgba(255, 210, 76, 0.3);
       --text: #fff9e6;
       --muted: #c9bb90;
       --success: #22c55e;
@@ -46,7 +45,8 @@
     .brand-name { font-family: 'Cinzel', serif; font-size: 15.5px; font-weight: 800; color: var(--gold); }
     .top-actions { display: flex; align-items: center; gap: 7px; }
     .wallet-pill, .admin-pill { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 999px; background: rgba(255, 210, 76, 0.12); border: 1px solid var(--border); color: var(--gold); font-size: 12px; font-weight: 700; cursor: pointer; }
-    .avatar-btn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #1c160b; border: 1.5px solid var(--gold); color: var(--gold); font-weight: 800; cursor: pointer; }
+    .avatar-btn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #1c160b; border: 1.5px solid var(--gold); color: var(--gold); font-weight: 800; cursor: pointer; overflow: hidden; }
+    .avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
 
     .screen { display: none; }
     .screen.active { display: block; animation: fadeIn 0.14s ease; }
@@ -85,11 +85,37 @@
     .cat-card.is-closed { opacity: 0.65; }
 
     .card-box, .live-card, .guide-card, .site-footer { padding: 14px; margin-bottom: 14px; }
-    .guide-step { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(255, 210, 76, 0.1); }
+    .guide-card { border-color: rgba(255, 210, 76, 0.36); background: linear-gradient(160deg, rgba(255, 210, 76, 0.08), rgba(14, 12, 8, 0.92)); }
+    .guide-step { display: flex; align-items: flex-start; gap: 11px; padding: 10px 0; border-bottom: 1px solid rgba(255, 210, 76, 0.12); }
     .guide-step:last-child { border-bottom: none; padding-bottom: 0; }
-    .g-num { min-width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #090703; background: linear-gradient(135deg, #ffe285, #d4941a); }
-    .g-text strong { display: block; font-size: 13px; color: var(--gold); margin-bottom: 2px; }
-    .g-text p { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .g-num { min-width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; color: #090703; background: linear-gradient(135deg, #ffe285, #d4941a); }
+    .g-text strong { display: block; font-size: 13.5px; color: var(--gold); margin-bottom: 2px; }
+    .g-text p { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+    /* Leaderboard — Photo 3 Style (Podium #2-#1-#3 + #4-#5 Cards + #6-#15 Serial) */
+    .lb-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+    .lb-tab { padding: 8px 6px; border-radius: 10px; border: 1px solid var(--border); background: rgba(12, 10, 7, 0.85); color: var(--muted); font-family: 'Hind Siliguri', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .lb-tab.active { background: linear-gradient(135deg, #ffe07d, #d4941a); color: #090703; border-color: var(--gold); }
+
+    .podium-3 { display: grid; grid-template-columns: 1fr 1.18fr 1fr; gap: 8px; align-items: end; margin-bottom: 10px; }
+    .pod-card { padding: 12px 8px; border-radius: 16px; text-align: center; background: rgba(15, 13, 9, 0.94); border: 1px solid rgba(255, 210, 76, 0.28); }
+    .pod-card.pos-1 { padding: 16px 10px; border-color: var(--gold); background: radial-gradient(circle at 50% 0%, rgba(255, 210, 76, 0.25), rgba(15, 13, 9, 0.98) 72%); }
+    .pod-crown { font-size: 17px; line-height: 1; margin-bottom: 4px; }
+    .pod-ava { width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 7px; display: grid; place-items: center; font-weight: 800; color: #090703; background: linear-gradient(135deg, #ffe58f, #d4941a); border: 2px solid var(--gold); overflow: hidden; position: relative; }
+    .pod-card.pos-1 .pod-ava { width: 56px; height: 56px; font-size: 20px; }
+    .pod-ava img { width: 100%; height: 100%; object-fit: cover; }
+    .pod-num { position: absolute; bottom: -3px; right: -3px; width: 19px; height: 19px; border-radius: 50%; font-size: 10px; font-weight: 800; display: grid; place-items: center; background: #090703; color: var(--gold); border: 1px solid var(--gold); }
+    .pod-name { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pod-amt { font-size: 13px; font-weight: 800; color: var(--gold); margin-top: 2px; }
+    .pod-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .pod-bar { margin-top: 8px; padding: 4px 0; border-radius: 8px; font-size: 11px; font-weight: 800; background: rgba(255, 210, 76, 0.14); color: var(--gold); border: 1px solid rgba(255, 210, 76, 0.25); }
+
+    .lb-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; border-radius: 14px; background: rgba(13, 11, 8, 0.9); border: 1px solid rgba(255, 210, 76, 0.2); margin-bottom: 8px; }
+    .lb-row.top5-row { border-color: rgba(255, 210, 76, 0.42); background: rgba(255, 210, 76, 0.08); }
+    .lb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .lb-pos { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: var(--gold); font-size: 12px; background: rgba(255, 210, 76, 0.12); border: 1px solid rgba(255, 210, 76, 0.35); flex-shrink: 0; }
+    .lb-mini-ava { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 12.5px; font-weight: 800; color: #090703; background: linear-gradient(135deg, #ffe07d, #d4941a); flex-shrink: 0; overflow: hidden; }
+    .lb-mini-ava img { width: 100%; height: 100%; object-fit: cover; }
 
     .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     .pkg-card { padding: 12px; border-radius: 14px; background: rgba(12, 11, 9, 0.85); border: 1px solid var(--border); cursor: pointer; }
@@ -110,7 +136,6 @@
     .btn-outline { background: rgba(255, 210, 76, 0.08); color: var(--gold); border: 1px solid var(--border); }
     .btn-success { background: rgba(34, 197, 94, 0.2); color: var(--success); border: 1px solid rgba(34, 197, 94, 0.5); }
     .btn-danger { background: rgba(239, 68, 68, 0.16); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.45); }
-    .btn-whatsapp-green { background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; width: 100%; padding: 12px 16px; }
 
     .stats-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
     .stat-mini { padding: 10px 6px; text-align: center; }
@@ -208,17 +233,12 @@
 
       <div id="dynamicHomeSections"></div>
 
-      <div class="guide-card glass">
-        <div class="sec-head" style="margin-top:0;"><h3>কীভাবে অর্ডার করবেন?</h3><span>Step Guide</span></div>
-        <div class="guide-step"><span class="g-num">১</span><div class="g-text"><strong>Gmail দিয়ে লগইন করুন</strong><p>Profile ট্যাবে গিয়ে নিজের Gmail দিয়ে Sign in করুন।</p></div></div>
-        <div class="guide-step"><span class="g-num">২</span><div class="g-text"><strong>Wallet বা bKash ব্যবহার করুন</strong><p>+ থেকে Add Money করুন অথবা সরাসরি bKash Send Money দিন।</p></div></div>
-        <div class="guide-step"><span class="g-num">৩</span><div class="g-text"><strong>Orders ট্যাবে স্ট্যাটাস দেখুন</strong><p>অর্ডার করার পর Orders ট্যাবে লাইভ স্ট্যাটাস দেখুন।</p></div></div>
-      </div>
-
       <div class="live-card glass">
         <div class="sec-head" style="margin-top:0;"><h3>Live Deliveries</h3><span style="color:var(--success);font-weight:700;">● Live</span></div>
         <div id="liveDeliveriesList"><div class="empty">ডেলিভারি তথ্য লোড হচ্ছে...</div></div>
       </div>
+
+      <div class="guide-card glass" data-guide="home"></div>
 
       <footer class="site-footer glass" style="text-align:center;">
         <div>© 2026 <strong>Mirsa Topup</strong>. All rights reserved.</div>
@@ -267,6 +287,8 @@
         </div>
         <button type="submit" class="btn btn-gold" style="width:100%;">Confirm Order</button>
       </form>
+
+      <div class="guide-card glass" id="topupGuideCard"></div>
     </section>
 
     <!-- ORDERS -->
@@ -279,6 +301,7 @@
         <div class="stat-mini glass"><small>HOLD</small><strong id="stHold" style="color:#d8b4fe;">0</strong></div>
       </div>
       <div id="myOrdersList"><div class="empty glass">অর্ডার দেখতে Profile থেকে Gmail দিয়ে লগইন করুন।</div></div>
+      <div class="guide-card glass" data-guide="orders"></div>
     </section>
 
     <!-- ADD MONEY -->
@@ -301,28 +324,23 @@
           <button type="submit" class="btn btn-gold" style="width:100%;">Submit Add Money Request</button>
         </form>
       </div>
-
-      <div class="guide-card glass">
-        <div class="sec-head" style="margin-top:0;"><h3>Add Money গাইডলাইন</h3><span>bKash</span></div>
-        <div class="guide-step"><span class="g-num">১</span><div class="g-text"><strong>Send Money করুন</strong><p>উপরের <strong>01883536835</strong> নম্বরে bKash অ্যাপ থেকে Send Money করুন।</p></div></div>
-        <div class="guide-step"><span class="g-num">২</span><div class="g-text"><strong>ফর্ম পূরণ করুন</strong><p>টাকার পরিমাণ, আপনার bKash নম্বর এবং TrxID বসিয়ে Submit চাপুন।</p></div></div>
-        <div class="guide-step"><span class="g-num">৩</span><div class="g-text"><strong>Approve হলে ব্যালেন্স যুক্ত হবে</strong><p>অ্যাডমিন যাচাই করে Approve করলে আপনার ওয়ালেটে টাকা যোগ হবে।</p></div></div>
-      </div>
+      <div class="guide-card glass" data-guide="addmoney"></div>
     </section>
 
-    <!-- OFFERS -->
-    <section class="screen" id="screen-offers">
-      <div class="sec-head" style="margin-top:0;"><h3>Special Offers</h3><span>Hot Deals</span></div>
+    <!-- LEADERBOARD (ONLY PAGE SHOWING LEADERBOARD) -->
+    <section class="screen" id="screen-leaderboard">
+      <div class="sec-head" style="margin-top:0;"><h3>Leaderboard</h3><span>Top 15 Spenders</span></div>
       <div class="card-box glass">
-        <strong style="color:var(--gold); font-size:15px;">UID TOP UP — 115 Diamond</strong>
-        <p style="font-size:13px; color:var(--muted); margin:4px 0 10px;">মাত্র 87 টাকায় ইনস্ট্যান্ট BD Server UID টপ-আপ!</p>
-        <button class="btn btn-gold" style="width:100%;" onclick="openSection('UID TOP UP')">Order Now</button>
+        <div class="lb-tabs">
+          <button type="button" class="lb-tab" data-lb="week" onclick="setLeaderboardRange('week')">THIS WEEK</button>
+          <button type="button" class="lb-tab" data-lb="month" onclick="setLeaderboardRange('month')">THIS MONTH</button>
+          <button type="button" class="lb-tab active" data-lb="all" onclick="setLeaderboardRange('all')">ALL TIME</button>
+        </div>
+        <div id="leaderboardPodiumBox"></div>
+        <div id="leaderboardTop5RowsBox"></div>
+        <div id="leaderboardRestBox"></div>
       </div>
-      <div class="card-box glass" style="border-color:rgba(255,210,76,0.45);">
-        <strong style="color:var(--gold); font-size:16px;">VIP Custom Service &amp; Recovery</strong>
-        <p style="font-size:12.5px; color:var(--muted); margin:6px 0 12px;">কাস্টম App / Website বানিয়ে নিন অথবা Facebook ID Suspend / Recovery সাপোর্টের জন্য যোগাযোগ করুন।</p>
-        <a class="btn btn-whatsapp-green" href="https://wa.me/8801883536835" target="_blank" rel="noopener noreferrer">WhatsApp (01883536835)</a>
-      </div>
+      <div class="guide-card glass" data-guide="leaderboard"></div>
     </section>
 
     <!-- PROFILE -->
@@ -330,7 +348,7 @@
       <div class="card-box glass" style="text-align:center;">
         <div class="avatar-btn" id="profileBigAvatar" style="width:64px;height:64px;font-size:26px;margin:0 auto 10px;">G</div>
         <h3 id="profileName" style="color:var(--gold);">Guest User</h3>
-        <p id="profileEmail" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">অর্ডার করতে Gmail দিয়ে লগইন করুন</p>
+        <p id="profileRankSub" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">অর্ডার করতে Gmail দিয়ে লগইন করুন</p>
         <button class="btn btn-gold" id="loginBtn">Gmail দিয়ে Login</button>
         <button class="btn btn-outline" id="logoutBtn" style="display:none;">Sign Out</button>
       </div>
@@ -362,6 +380,8 @@
         <div><strong style="color:var(--gold);">Support PIN</strong><div id="supportPin" style="font-size:18px;letter-spacing:4px;font-weight:800;">------</div></div>
         <button class="btn btn-outline" onclick="copyText(document.getElementById('supportPin').textContent)">Copy</button>
       </div>
+
+      <div class="guide-card glass" data-guide="profile"></div>
     </section>
 
     <!-- ADMIN LOGIN -->
@@ -371,6 +391,7 @@
         <div class="field"><label>Admin Password *</label><input type="password" id="adminPassInput" required /></div>
         <button type="submit" class="btn btn-gold" style="width:100%;">Unlock Admin Dashboard</button>
       </form>
+      <div class="guide-card glass" data-guide="admin"></div>
     </section>
 
     <!-- ADMIN DASHBOARD -->
@@ -433,6 +454,7 @@
         </form>
         <div id="adminAdsList"></div>
       </div>
+      <div class="guide-card glass" data-guide="admin"></div>
     </section>
   </div>
 
@@ -464,9 +486,9 @@
       <span>Orders</span>
     </div>
     <div class="nav-item" data-screen="addmoney" onclick="navigateTo('addmoney')"><span class="nav-add">+</span></div>
-    <div class="nav-item" data-screen="offers" onclick="navigateTo('offers')">
-      <svg class="gold-svg" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/></svg>
-      <span>Offers</span>
+    <div class="nav-item" data-screen="leaderboard" onclick="navigateTo('leaderboard')">
+      <svg class="gold-svg" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <span>Leaderboard</span>
     </div>
     <div class="nav-item" data-screen="profile" onclick="navigateTo('profile')">
       <svg class="gold-svg" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -499,6 +521,87 @@
 
     const ADMIN_PASS = "221133";
     let adminUnlocked = sessionStorage.getItem("mirsa_admin_ok") === "1";
+
+    const GUIDES = {
+      home: {
+        title: "Home গাইডলাইন", tag: "Quick Start",
+        steps: [
+          ["১", "সার্ভিস বেছে নিন", "FF TOP UP, EA SPORTS অথবা Social Boost গ্রুপ থেকে কাঙ্ক্ষিত অপশনে চাপুন।"],
+          ["২", "Wallet বা bKash", "আগে থেকে Add Money থাকলে Wallet দিয়ে দ্রুত অর্ডার করতে পারবেন।"],
+          ["৩", "লাইভ ডেলিভারি", "নিচের Live Deliveries-এ সাম্প্রতিক সম্পন্ন অর্ডারগুলো দেখা যায়।"]
+        ]
+      },
+      ff: {
+        title: "Free Fire Top Up গাইডলাইন", tag: "FF UID",
+        steps: [
+          ["১", "সঠিক Player UID দিন", "গেমের প্রোফাইল থেকে কপি করা সঠিক UID বসান (ভুল UID দিলে দায়ভার আপনার)।"],
+          ["২", "প্যাক নির্বাচন করুন", "UID Diamond, Weekly / Monthly বা Weekly Lite যেকোনো একটি প্যাক সিলেক্ট করুন।"],
+          ["৩", "পেমেন্ট ও ডেলিভারি", "Wallet বা bKash Send Money (01883536835) দিয়ে অর্ডার করলে দ্রুত ডেলিভারি হবে।"]
+        ]
+      },
+      fc: {
+        title: "FC Mobile Top Up গাইডলাইন", tag: "EA SPORTS",
+        steps: [
+          ["১", "প্যাক সিলেক্ট করুন", "FC POINT, FC SILVER অথবা 2x Offer FC থেকে পছন্দের প্যাক বেছে নিন।"],
+          ["২", "ID / Account তথ্য দিন", "ইনপুট বক্সে আপনার সঠিক FC Mobile ID / UID বা প্রয়োজনীয় তথ্য সঠিকভাবে লিখুন।"],
+          ["৩", "Confirm Order", "পেমেন্ট সম্পন্ন করে Orders ট্যাবে Processing থেকে Complete হওয়া পর্যন্ত অপেক্ষা করুন।"]
+        ]
+      },
+      social: {
+        title: "Followers / Boost গাইডলাইন", tag: "Social",
+        steps: [
+          ["১", "BD বা Bot টাইপ বেছে নিন", "প্রয়োজন অনুযায়ী BD Followers / BD অথবা Bot Followers / Bot সিলেক্ট করুন।"],
+          ["২", "পাবলিক লিংক দিন", "Profile বা Post-এর লিংক অবশ্যই Public থাকতে হবে; Private থাকলে Boost যাবে না।"],
+          ["৩", "ধৈর্য ধরে অপেক্ষা করুন", "অর্ডার চলাকালীন Username বা লিংক পরিবর্তন করবেন না।"]
+        ]
+      },
+      addmoney: {
+        title: "Add Money গাইডলাইন", tag: "bKash",
+        steps: [
+          ["১", "Send Money করুন", "bKash অ্যাপ থেকে 01883536835 নম্বরে Send Money করুন।"],
+          ["২", "TrxID জমা দিন", "টাকার পরিমাণ, আপনার bKash নম্বর ও TrxID বসিয়ে Submit চাপুন।"],
+          ["৩", "ব্যালেন্স যুক্ত হবে", "অ্যাডমিন যাচাই করে Approve করলে আপনার Wallet ব্যালেন্স আপডেট হবে।"]
+        ]
+      },
+      orders: {
+        title: "Orders গাইডলাইন", tag: "Tracking",
+        steps: [
+          ["১", "স্ট্যাটাস চেক করুন", "Pending → Processing → Complete এই তিন ধাপে অর্ডার সম্পন্ন হয়।"],
+          ["২", "Hold / Cancel হলে", "কোনো তথ্য ভুল থাকলে Support PIN কপি করে WhatsApp-এ যোগাযোগ করুন।"]
+        ]
+      },
+      leaderboard: {
+        title: "Leaderboard গাইডলাইন", tag: "Top 15",
+        steps: [
+          ["১", "র‍্যাঙ্কিং হিসাব", "THIS WEEK, THIS MONTH ও ALL TIME অনুযায়ী মোট খরচের ভিত্তিতে Top 15 দেখানো হয়।"],
+          ["২", "Top 5 ও সিরিয়াল", "প্রথমে Top 3 Podium, তারপর #4–#5 কার্ড এবং নিচে #6–#15 সিরিয়ালে তালিকা থাকে।"]
+        ]
+      },
+      profile: {
+        title: "Profile ও Rank গাইডলাইন", tag: "Account",
+        steps: [
+          ["১", "Gmail লগইন", "লগইন করলে আপনার নাম ও Avatar সেট হবে (ফুল Gmail দেখানো হয় না)।"],
+          ["২", "Rank Journey", "মোট খরচের ওপর ভিত্তি করে Bronze থেকে Grand Master পর্যন্ত Rank আপডেট হয়।"]
+        ]
+      },
+      admin: {
+        title: "Admin গাইডলাইন", tag: "Control",
+        steps: [
+          ["১", "Orders & Add Money", "রিকোয়েস্ট যাচাই করে Complete বা Cancel করুন।"],
+          ["২", "Products & Badges", "প্রতিটি সেকশনের প্যাক, Badge ও ACTIVE/OFFER/CLOSE স্ট্যাটাস নিয়ন্ত্রণ করুন।"]
+        ]
+      }
+    };
+
+    function renderGuideBox(el, key) {
+      if (!el) return;
+      const g = GUIDES[key] || GUIDES.home;
+      el.innerHTML = `
+        <div class="sec-head" style="margin-top:0;"><h3>${g.title}</h3><span>${g.tag}</span></div>
+        ${g.steps.map(([n, t, p]) => `<div class="guide-step"><span class="g-num">${n}</span><div class="g-text"><strong>${t}</strong><p>${p}</p></div></div>`).join("")}
+      `;
+    }
+    document.querySelectorAll("[data-guide]").forEach(el => renderGuideBox(el, el.dataset.guide));
 
     const ICONS = {
       diamond: `<svg class="gold-svg" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9l4-6Z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg>`,
@@ -542,6 +645,7 @@
 
     const ALL_SECTIONS = GROUPS.flatMap(g => g.items.map(i => i.name));
     const SOCIAL_SECTIONS = new Set(ALL_SECTIONS.filter(s => s.startsWith("Facebook") || s.startsWith("TikTok") || s.startsWith("Instagram")));
+    const FC_SECTIONS = new Set(["FC POINT", "FC SILVER", "2x Offer FC"]);
 
     const RANKS = [
       { level: 1, name: "Bronze", min: 0, max: 100, label: "0 - 100 Tk" },
@@ -568,6 +672,7 @@
     let selectedPkg = null;
     let allOrders = [];
     let allMembers = [];
+    let leaderboardRange = "all";
     let adsList = [];
     let currentAdIdx = 0;
     let adTimer = null;
@@ -595,12 +700,39 @@
     };
     window.copyText = (txt) => { navigator.clipboard?.writeText(txt); showToast("কপি হয়েছে: " + txt); };
 
+    function getDisplayName(userOrObj) {
+      if (!userOrObj) return "Guest User";
+      const rawName = (userOrObj.displayName || userOrObj.name || "").trim();
+      if (rawName) return rawName;
+      const email = (userOrObj.email || "").trim();
+      if (email && email.includes("@")) return email.split("@")[0].replace(/[._-]+/g, " ");
+      return "Member";
+    }
+
+    function getRankInfo(spent) {
+      let idx = 0;
+      for (let i = 0; i < RANKS.length; i++) if (spent >= RANKS[i].min) idx = i;
+      return { idx, rank: RANKS[idx], next: RANKS[idx + 1] };
+    }
+
+    function setAvatarEl(el, userOrObj, sizeText) {
+      const name = getDisplayName(userOrObj);
+      const init = (name[0] || "G").toUpperCase();
+      const photo = userOrObj?.photoURL || userOrObj?.photo || "";
+      if (photo) {
+        el.innerHTML = `<img src="${photo}" alt="${name}" referrerpolicy="no-referrer" onerror="this.remove();this.parentElement.textContent='${init}'" />`;
+      } else {
+        el.textContent = sizeText || init;
+      }
+    }
+
     function applyScreen(name) {
       currentScreen = name;
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById("screen-" + name)?.classList.add("active");
       document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.screen === name));
       window.scrollTo({ top: 0, behavior: "auto" });
+      if (name === "leaderboard") renderLeaderboard();
     }
 
     window.navigateTo = (name, fromPop = false) => {
@@ -677,8 +809,11 @@
       activeSection = sec; selectedPkg = null;
       document.getElementById("topupSectionTitle").textContent = sec;
       document.getElementById("topupStatusBadge").textContent = m.status || "ACTIVE";
-      document.getElementById("socialTypeCard").style.display = SOCIAL_SECTIONS.has(sec) ? "block" : "none";
-      document.getElementById("playerUidLabel").textContent = SOCIAL_SECTIONS.has(sec) ? "Profile / Post Link *" : "Player ID / UID *";
+      const isSocial = SOCIAL_SECTIONS.has(sec);
+      const isFc = FC_SECTIONS.has(sec);
+      document.getElementById("socialTypeCard").style.display = isSocial ? "block" : "none";
+      document.getElementById("playerUidLabel").textContent = isSocial ? "Profile / Post Link *" : (isFc ? "FC Mobile ID / UID *" : "Player ID / UID *");
+      renderGuideBox(document.getElementById("topupGuideCard"), isSocial ? "social" : (isFc ? "fc" : "ff"));
       renderPackages(); navigateTo("topup");
     };
 
@@ -707,9 +842,7 @@
     window.pickPkg = (p) => { selectedPkg = p; renderPackages(); };
 
     function renderRank(spent) {
-      let idx = 0;
-      for (let i = 0; i < RANKS.length; i++) if (spent >= RANKS[i].min) idx = i;
-      const r = RANKS[idx], next = RANKS[idx + 1];
+      const { idx, rank: r, next } = getRankInfo(spent);
       document.getElementById("rankTitleBig").textContent = r.name;
       document.getElementById("rankRangeTxt").textContent = r.label;
       document.getElementById("profRankMini").textContent = r.name;
@@ -719,6 +852,123 @@
       document.getElementById("rankBarFill").style.width = pct + "%";
       document.getElementById("rankNextNote").textContent = next ? `Need only ${Math.max(1, next.min - spent)} Tk to unlock ${next.name}` : "Maximum Rank Unlocked!";
       document.getElementById("rankJourneyList").innerHTML = RANKS.map((x, i) => `<div class="journey-item ${i===idx?"current":""}"><div><strong>L${x.level} ${x.name}</strong><br><small style="color:var(--muted);">${x.label}</small></div><span class="badge ${i===idx?"st-Complete":"st-Pending"}">${i===idx?"Current":(spent>=x.min?"Unlocked":"Locked")}</span></div>`).join("");
+    }
+
+    function parseOrderTime(o) {
+      if (o.createdAtMs) return Number(o.createdAtMs);
+      const num = Number((o.orderId || "").replace(/\D+/g, ""));
+      return Number.isFinite(num) && num > 1e11 ? num : 0;
+    }
+
+    window.setLeaderboardRange = (range) => {
+      leaderboardRange = range;
+      document.querySelectorAll(".lb-tab").forEach(b => b.classList.toggle("active", b.dataset.lb === range));
+      renderLeaderboard();
+    };
+
+    function buildLeaderboardEntries() {
+      const now = Date.now();
+      const cutoff = leaderboardRange === "week" ? now - 7 * 86400000 : (leaderboardRange === "month" ? now - 30 * 86400000 : 0);
+      const map = new Map();
+
+      allMembers.forEach(m => {
+        if (!m?.uid) return;
+        map.set(m.uid, { uid: m.uid, name: getDisplayName(m), photo: m.photo || "", spent: 0, orders: 0 });
+      });
+
+      allOrders.forEach(o => {
+        if (o.type === "wallet_add" || o.status === "Cancel") return;
+        const ts = parseOrderTime(o);
+        if (cutoff && ts && ts < cutoff) return;
+        const key = o.userUid || o.customerName || "member";
+        const cur = map.get(key) || { uid: key, name: getDisplayName({ name: o.customerName }), photo: "", spent: 0, orders: 0 };
+        if (o.status === "Complete" || o.paymentMethod === "wallet") {
+          cur.spent += Number(o.price || 0);
+          cur.orders += 1;
+        }
+        map.set(key, cur);
+      });
+
+      return Array.from(map.values())
+        .map(x => ({ ...x, rankInfo: getRankInfo(x.spent).rank }))
+        .sort((a, b) => (b.spent - a.spent) || (b.orders - a.orders))
+        .slice(0, 15);
+    }
+
+    function renderLeaderboard() {
+      const podBox = document.getElementById("leaderboardPodiumBox");
+      const top5RowsBox = document.getElementById("leaderboardTop5RowsBox");
+      const restBox = document.getElementById("leaderboardRestBox");
+      if (!podBox || !top5RowsBox || !restBox) return;
+
+      const list = buildLeaderboardEntries();
+      if (!list.length) {
+        podBox.innerHTML = `<div class="empty">এখনো কোনো Leaderboard ডেটা নেই।</div>`;
+        top5RowsBox.innerHTML = "";
+        restBox.innerHTML = "";
+        return;
+      }
+
+      const podiumSlots = [
+        { entry: list[1], pos: 2 },
+        { entry: list[0], pos: 1 },
+        { entry: list[2], pos: 3 }
+      ];
+      podBox.innerHTML = `
+        <div class="podium-3">
+          ${podiumSlots.map(({ entry, pos }) => {
+            if (!entry) return `<div></div>`;
+            const init = (entry.name[0] || "U").toUpperCase();
+            return `
+              <div class="pod-card pos-${pos}">
+                ${pos === 1 ? `<div class="pod-crown">👑</div>` : ""}
+                <div class="pod-ava">
+                  ${entry.photo ? `<img src="${entry.photo}" alt="${entry.name}" referrerpolicy="no-referrer" />` : init}
+                  <span class="pod-num">${pos}</span>
+                </div>
+                <div class="pod-name">${entry.name}</div>
+                <div class="pod-amt">৳${entry.spent.toLocaleString("en-US")} অর্ডার</div>
+                <div class="pod-sub">${entry.rankInfo.name} • ${entry.orders} orders</div>
+                <div class="pod-bar">${pos}</div>
+              </div>`;
+          }).join("")}
+        </div>`;
+
+      const top4_5 = list.slice(3, 5);
+      top5RowsBox.innerHTML = top4_5.map((entry, i) => {
+        const pos = i + 4;
+        const init = (entry.name[0] || "U").toUpperCase();
+        return `
+          <div class="lb-row top5-row">
+            <div class="lb-left">
+              <div class="lb-pos">${pos}</div>
+              <div class="lb-mini-ava">${entry.photo ? `<img src="${entry.photo}" alt="${entry.name}" referrerpolicy="no-referrer" />` : init}</div>
+              <div style="min-width:0;">
+                <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${entry.name}</div>
+                <small style="color:var(--muted);font-size:11px;">Rank: ${entry.rankInfo.name} • ${entry.orders} orders</small>
+              </div>
+            </div>
+            <strong style="color:var(--gold);font-size:13px;">৳${entry.spent.toLocaleString("en-US")} অর্ডার</strong>
+          </div>`;
+      }).join("");
+
+      const rest = list.slice(5, 15);
+      restBox.innerHTML = rest.map((entry, i) => {
+        const pos = i + 6;
+        const init = (entry.name[0] || "U").toUpperCase();
+        return `
+          <div class="lb-row">
+            <div class="lb-left">
+              <div class="lb-pos">${pos}</div>
+              <div class="lb-mini-ava">${entry.photo ? `<img src="${entry.photo}" alt="${entry.name}" referrerpolicy="no-referrer" />` : init}</div>
+              <div style="min-width:0;">
+                <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${entry.name}</div>
+                <small style="color:var(--muted);font-size:11px;">Rank: ${entry.rankInfo.name} • ${entry.orders} orders</small>
+              </div>
+            </div>
+            <strong style="color:var(--gold);font-size:13px;">৳${entry.spent.toLocaleString("en-US")} অর্ডার</strong>
+          </div>`;
+      }).join("");
     }
 
     try {
@@ -802,31 +1052,44 @@
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       if (walletUnsub) { walletUnsub(); walletUnsub = null; }
+      const displayName = getDisplayName(user);
       if (user) {
         walletUnsub = onValue(ref(db, `wallets/${user.uid}/balance`), (s) => {
           walletBalance = Number(s.val() || 0);
           document.getElementById("headerBalance").textContent = walletBalance;
           document.getElementById("profBal").textContent = "৳" + walletBalance;
         });
-        await update(ref(db, `members/${user.uid}`), { uid: user.uid, name: user.displayName || "User", email: user.email || "", lastLoginAt: Date.now(), lastLoginText: new Date().toLocaleString("en-GB") });
+        try {
+          await update(ref(db, `members/${user.uid}`), {
+            uid: user.uid,
+            name: displayName,
+            photo: user.photoURL || "",
+            lastLoginAt: Date.now(),
+            lastLoginText: new Date().toLocaleString("en-GB")
+          });
+        } catch (_) {}
       }
-      const init = user ? (user.displayName || user.email || "U")[0].toUpperCase() : "G";
-      document.getElementById("headerAvatar").textContent = init;
-      document.getElementById("profileBigAvatar").textContent = init;
-      document.getElementById("profileName").textContent = user ? (user.displayName || "User") : "Guest User";
-      document.getElementById("profileEmail").textContent = user ? user.email : "অর্ডার করতে Gmail দিয়ে লগইন করুন";
+      setAvatarEl(document.getElementById("headerAvatar"), user, "G");
+      setAvatarEl(document.getElementById("profileBigAvatar"), user, "G");
+      document.getElementById("profileName").textContent = displayName;
+      document.getElementById("profileRankSub").textContent = user ? "Verified Member • Leaderboard Active" : "অর্ডার করতে Gmail দিয়ে লগইন করুন";
       document.getElementById("loginBtn").style.display = user ? "none" : "inline-block";
       document.getElementById("logoutBtn").style.display = user ? "inline-block" : "none";
       document.getElementById("supportPin").textContent = user ? user.uid.slice(0, 6).toUpperCase() : "------";
       renderOrders();
+      if (currentScreen === "leaderboard") renderLeaderboard();
     });
 
     onValue(ref(db, "members"), (snap) => {
-      allMembers = Object.values(snap.val() || {}).sort((a, b) => (a.lastLoginAt || 0) - (b.lastLoginAt || 0));
+      allMembers = Object.values(snap.val() || {}).sort((a, b) => (b.lastLoginAt || 0) - (a.lastLoginAt || 0));
       document.getElementById("memberCountTxt").textContent = allMembers.length;
       document.getElementById("adminMembersList").innerHTML = allMembers.length
-        ? allMembers.map((m, i) => `<div class="member-row"><div><strong>#${i+1} ${m.name||"User"}</strong><br><small style="color:var(--muted);">${m.email||""}</small></div><small style="color:var(--gold);">${m.lastLoginText||""}</small></div>`).join("")
+        ? allMembers.map((m, i) => `<div class="member-row"><div><strong>#${i+1} ${getDisplayName(m)}</strong><br><small style="color:var(--muted);">ID: ${(m.uid||"").slice(0,8)}</small></div><small style="color:var(--gold);">${m.lastLoginText||""}</small></div>`).join("")
         : `<div class="empty">কোনো মেম্বার নেই।</div>`;
+      if (currentScreen === "leaderboard") renderLeaderboard();
+    }, () => {
+      document.getElementById("memberCountTxt").textContent = "0";
+      document.getElementById("adminMembersList").innerHTML = `<div class="empty">Members রিড পারমিশন নেই — Firebase Rules চেক করুন।</div>`;
     });
 
     const npSecEl = document.getElementById("npSection");
@@ -856,7 +1119,7 @@
       e.preventDefault();
       if (!currentUser) { showToast("আগে Gmail দিয়ে লগইন করুন!"); navigateTo("profile"); return; }
       if (!selectedPkg) return;
-      const price = Number(selectedPkg.price), orderId = "MT" + Date.now();
+      const price = Number(selectedPkg.price), nowMs = Date.now(), orderId = "MT" + nowMs;
       const pkgLabel = SOCIAL_SECTIONS.has(activeSection) ? `[${activeBoostType}] ${selectedPkg.name}` : selectedPkg.name;
       if (selectedPayment === "wallet") {
         const tx = await runTransaction(ref(db, `wallets/${currentUser.uid}/balance`), (c) => Number(c || 0) < price ? undefined : Number(c || 0) - price);
@@ -864,11 +1127,11 @@
       }
       await set(ref(db, `orders/${orderId}`), {
         orderId, type: "product_order", paymentMethod: selectedPayment, userUid: currentUser.uid,
-        customerName: currentUser.displayName || "User", customerEmail: currentUser.email,
+        customerName: getDisplayName(currentUser),
         section: activeSection, packageName: pkgLabel, price, playerUid: document.getElementById("playerUid").value.trim(),
         senderNumber: selectedPayment === "wallet" ? "WALLET" : document.getElementById("senderNumber").value.trim(),
         trxId: selectedPayment === "wallet" ? "WALLET-PAID" : document.getElementById("trxId").value.trim(),
-        status: "Pending", createdAt: new Date().toLocaleString("en-GB")
+        status: "Pending", createdAtMs: nowMs, createdAt: new Date(nowMs).toLocaleString("en-GB")
       });
       e.target.reset(); showToast("অর্ডার কনফার্ম হয়েছে!"); navigateTo("orders");
     });
@@ -876,19 +1139,20 @@
     document.getElementById("addMoneyForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) { showToast("আগে Gmail দিয়ে লগইন করুন!"); navigateTo("profile"); return; }
-      const reqId = "AM" + Date.now();
-      await set(ref(db, `orders/${reqId}`), { orderId: reqId, type: "wallet_add", paymentMethod: "bkash", userUid: currentUser.uid, customerName: currentUser.displayName || "User", customerEmail: currentUser.email, section: "Wallet Add Money", packageName: "Add Money", price: Number(document.getElementById("amAmount").value), playerUid: "WALLET", senderNumber: document.getElementById("amSender").value.trim(), trxId: document.getElementById("amTrx").value.trim(), status: "Pending", createdAt: new Date().toLocaleString("en-GB") });
+      const nowMs = Date.now(), reqId = "AM" + nowMs;
+      await set(ref(db, `orders/${reqId}`), { orderId: reqId, type: "wallet_add", paymentMethod: "bkash", userUid: currentUser.uid, customerName: getDisplayName(currentUser), section: "Wallet Add Money", packageName: "Add Money", price: Number(document.getElementById("amAmount").value), playerUid: "WALLET", senderNumber: document.getElementById("amSender").value.trim(), trxId: document.getElementById("amTrx").value.trim(), status: "Pending", createdAtMs: nowMs, createdAt: new Date(nowMs).toLocaleString("en-GB") });
       e.target.reset(); showToast("Add Money রিকোয়েস্ট পাঠানো হয়েছে!"); navigateTo("orders");
     });
 
     onValue(ref(db, "orders"), (snap) => {
-      allOrders = Object.values(snap.val() || {}).sort((a, b) => (b.orderId || "").localeCompare(a.orderId || ""));
+      allOrders = Object.values(snap.val() || {}).sort((a, b) => parseOrderTime(b) - parseOrderTime(a));
       renderLive(); renderOrders(); renderAdminOrders(); renderAdminWallet();
+      if (currentScreen === "leaderboard") renderLeaderboard();
     });
 
     function renderLive() {
       const top = allOrders.filter(o => o.type !== "wallet_add").slice(0, 5);
-      document.getElementById("liveDeliveriesList").innerHTML = top.length ? top.map(o => `<div class="delivery-row"><div><strong>${o.customerName}</strong><br><small style="color:var(--muted);">${o.packageName} • ৳${o.price}</small></div><span class="badge st-${o.status}">${o.status}</span></div>`).join("") : `<div class="empty">কোনো ডেলিভারি নেই</div>`;
+      document.getElementById("liveDeliveriesList").innerHTML = top.length ? top.map(o => `<div class="delivery-row"><div><strong>${getDisplayName({ name: o.customerName })}</strong><br><small style="color:var(--muted);">${o.packageName} • ৳${o.price}</small></div><span class="badge st-${o.status}">${o.status}</span></div>`).join("") : `<div class="empty">কোনো ডেলিভারি নেই</div>`;
     }
     function renderOrders() {
       if (!currentUser) { renderRank(0); return; }
@@ -908,10 +1172,10 @@
       }).join("") : `<div class="empty glass">কোনো অর্ডার নেই।</div>`;
     }
     function renderAdminOrders() {
-      document.getElementById("adminOrdersList").innerHTML = allOrders.filter(o => o.type !== "wallet_add").map(o => `<div class="card-box glass"><div><strong>#${o.orderId}</strong> • ${o.section} — ${o.packageName} (৳${o.price})</div><small style="color:var(--muted);">${o.playerUid} • ${o.customerEmail||""}</small><select onchange="setOrderStatus('${o.orderId}', this.value)" style="width:100%;margin-top:8px;padding:7px;border-radius:8px;background:#090806;color:var(--gold);">${["Pending","Processing","Hold","Complete","Cancel"].map(s => `<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></div>`).join("");
+      document.getElementById("adminOrdersList").innerHTML = allOrders.filter(o => o.type !== "wallet_add").map(o => `<div class="card-box glass"><div><strong>#${o.orderId}</strong> • ${o.section} — ${o.packageName} (৳${o.price})</div><small style="color:var(--muted);">${o.playerUid} • ${o.customerName||"User"}</small><select onchange="setOrderStatus('${o.orderId}', this.value)" style="width:100%;margin-top:8px;padding:7px;border-radius:8px;background:#090806;color:var(--gold);">${["Pending","Processing","Hold","Complete","Cancel"].map(s => `<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></div>`).join("");
     }
     function renderAdminWallet() {
-      document.getElementById("adminWalletRequestsList").innerHTML = allOrders.filter(o => o.type === "wallet_add").map(r => `<div class="card-box glass"><div><strong>#${r.orderId} • ৳${r.price}</strong> (${r.status})</div><small style="color:var(--muted);">${r.customerEmail||""} • Trx: ${r.trxId}</small><div style="display:flex;gap:8px;margin-top:8px;"><button class="btn btn-success" style="flex:1;" onclick="setOrderStatus('${r.orderId}','Complete')">Approve</button><button class="btn btn-danger" style="flex:1;" onclick="setOrderStatus('${r.orderId}','Cancel')">Reject</button></div></div>`).join("");
+      document.getElementById("adminWalletRequestsList").innerHTML = allOrders.filter(o => o.type === "wallet_add").map(r => `<div class="card-box glass"><div><strong>#${r.orderId} • ৳${r.price}</strong> (${r.status})</div><small style="color:var(--muted);">${r.customerName||"User"} • Trx: ${r.trxId}</small><div style="display:flex;gap:8px;margin-top:8px;"><button class="btn btn-success" style="flex:1;" onclick="setOrderStatus('${r.orderId}','Complete')">Approve</button><button class="btn btn-danger" style="flex:1;" onclick="setOrderStatus('${r.orderId}','Cancel')">Reject</button></div></div>`).join("");
     }
     window.setOrderStatus = async (orderId, nextStatus) => {
       const o = (await get(ref(db, `orders/${orderId}`))).val();
