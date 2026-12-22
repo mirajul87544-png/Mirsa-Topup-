@@ -6,6 +6,7 @@
   <title>Mirsa Topup — Mirajul Islam Game Shop</title>
   <meta name="description" content="Mirsa Topup — Instant Free Fire UID Top Up, Weekly/Monthly, Weekly Lite, FC Point, FC Silver, 2x Offer FC, Facebook, TikTok & Instagram Boost.">
   <link rel="canonical" href="https://mirsa-topup.bond/" />
+  <meta name="theme-color" content="#ffd24c" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -174,13 +175,17 @@
 
     .apk-banner { position: fixed; left: 50%; bottom: 82px; transform: translateX(-50%); width: calc(100% - 24px); max-width: 492px; z-index: 28; display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 18px; background: rgba(248, 250, 252, 0.96); color: #111827; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); border: 1px solid rgba(225, 29, 72, 0.25); }
     .apk-banner.show { display: flex; }
+    body.is-installed-app .apk-banner { display: none !important; }
     .apk-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .apk-icon { width: 42px; height: 42px; border-radius: 50%; background: #ffe4e6; color: #e11d48; display: grid; place-items: center; font-weight: 800; overflow: hidden; flex-shrink: 0; }
     .apk-icon img { width: 100%; height: 100%; object-fit: cover; }
     .apk-title { font-size: 14px; font-weight: 800; }
     .apk-sub { font-size: 11.5px; color: #6b7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .apk-install-btn { background: #e11d48; color: #fff; border: none; border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 13px; text-decoration: none; }
+    .apk-install-btn { background: #e11d48; color: #fff; border: none; border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 13px; text-decoration: none; cursor: pointer; }
     .apk-close-btn { background: none; border: none; color: #6b7280; font-size: 18px; cursor: pointer; padding: 0 4px; }
+
+    .admin-alert-banner { position: fixed; left: 50%; top: 14px; transform: translateX(-50%) translateY(-140%); width: calc(100% - 24px); max-width: 492px; z-index: 70; padding: 12px 14px; border-radius: 16px; background: rgba(20, 16, 8, 0.98); border: 1.5px solid var(--gold); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.78); display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: transform 0.22s ease; cursor: pointer; }
+    .admin-alert-banner.show { transform: translateX(-50%) translateY(0); }
 
     .bottom-nav { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 492px; z-index: 30; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 6px 8px; border-radius: 999px; background: rgba(18, 15, 10, 0.95); backdrop-filter: blur(14px); border: 1px solid rgba(255, 210, 76, 0.34); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72); }
     .nav-item { text-align: center; color: var(--muted); font-size: 10.5px; cursor: pointer; padding: 6px 2px; border-radius: 999px; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: 0.14s; }
@@ -197,6 +202,14 @@
 </head>
 <body>
   <div class="bubble-bg" id="bubbleBg"></div>
+
+  <div class="admin-alert-banner" id="adminAlertBanner" onclick="openAdminFromAlert()">
+    <div style="min-width:0;">
+      <strong id="adminAlertTitle" style="color:var(--gold);font-size:13.5px;display:block;">নতুন অর্ডার এসেছে!</strong>
+      <small id="adminAlertBody" style="color:var(--text);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></small>
+    </div>
+    <button type="button" class="btn btn-gold" style="padding:6px 10px;font-size:11.5px;">দেখুন</button>
+  </div>
 
   <div class="app-wrap">
     <header class="topbar glass">
@@ -357,6 +370,7 @@
         <p id="profileRankSub" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">অর্ডার করতে Gmail দিয়ে লগইন করুন</p>
         <button class="btn btn-gold" id="loginBtn">Gmail দিয়ে Login</button>
         <button class="btn btn-outline" id="logoutBtn" style="display:none;">Sign Out</button>
+        <div id="appLoginHint" style="display:none;margin-top:10px;font-size:11.5px;color:var(--muted);">অ্যাপে Google Login ব্লক হলে ব্রাউজারে খুলে Gmail দিয়ে লগইন হবে।</div>
       </div>
 
       <div class="rank-hero-card">
@@ -402,7 +416,13 @@
 
     <!-- ADMIN DASHBOARD -->
     <section class="screen" id="screen-admin">
-      <div class="sec-head" style="margin-top:0;"><h3>Admin Dashboard</h3><button class="btn btn-outline" style="padding:5px 10px;" onclick="lockAdmin()">Lock</button></div>
+      <div class="sec-head" style="margin-top:0;">
+        <h3>Admin Dashboard</h3>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-outline" style="padding:5px 10px;font-size:12px;" id="adminNotifyBtn" onclick="toggleAdminNotifications()">🔔 Alert</button>
+          <button type="button" class="btn btn-outline" style="padding:5px 10px;" onclick="lockAdmin()">Lock</button>
+        </div>
+      </div>
       <div class="admin-tabs">
         <button class="btn btn-gold" id="tabOrdersBtn" onclick="switchAdminTab('orders')">Orders</button>
         <button class="btn btn-outline" id="tabWalletBtn" onclick="switchAdminTab('wallet')">Add Money</button>
@@ -448,7 +468,7 @@
       </div>
       <div id="admApkView" style="display:none;">
         <form id="apkConfigForm" class="card-box glass">
-          <strong style="color:var(--gold);display:block;margin-bottom:8px;">APK Install Banner</strong>
+          <strong style="color:var(--gold);display:block;margin-bottom:8px;">APK Install Banner (শুধু Website-এ)</strong>
           <div class="field"><label>APK URL *</label><input type="url" id="apkUrlInput" required /></div>
           <div class="field"><label>App Name</label><input type="text" id="apkNameInput" value="Install Mirsa Topup App" /></div>
           <div class="field"><label>Subtitle</label><input type="text" id="apkSubInput" value="Install the app for better experience" /></div>
@@ -534,6 +554,31 @@
     const ADMIN_UID = "Iw10cLZLGATN7qN5cdLjFSp3vPF2";
     const ADMIN_PASS = "221133";
     let adminUnlocked = sessionStorage.getItem("mirsa_admin_ok") === "1";
+
+    const isStandaloneApp = () =>
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.matchMedia("(display-mode: fullscreen)").matches ||
+      window.navigator.standalone === true ||
+      localStorage.getItem("mirsa_app_installed") === "1";
+
+    const isEmbeddedWebView = () => {
+      const ua = navigator.userAgent || "";
+      return /wv|WebView|FBAN|FBAV|Instagram|Line|Telegram/i.test(ua) || (isStandaloneApp() && /Android/i.test(ua));
+    };
+
+    function syncInstalledAppState() {
+      const installed = isStandaloneApp();
+      document.body.classList.toggle("is-installed-app", installed);
+      document.getElementById("appLoginHint").style.display = isEmbeddedWebView() ? "block" : "none";
+      if (installed) document.getElementById("apkBanner")?.classList.remove("show");
+    }
+    syncInstalledAppState();
+
+    window.addEventListener("appinstalled", () => {
+      localStorage.setItem("mirsa_app_installed", "1");
+      syncInstalledAppState();
+      showToast("Mirsa Topup App ইনস্টল হয়েছে!");
+    });
 
     const GUIDES = {
       home: { title: "Home গাইডলাইন", tag: "Quick Start", steps: [
@@ -655,6 +700,9 @@
     let selectedPayment = "wallet";
     let selectedPkg = null;
     let allOrders = [];
+    let ordersInitialized = false;
+    let seenOrderIds = new Set();
+    let alertTimer = null;
     let allMembers = [];
     let memberEmailByUid = new Map();
     let leaderboardRows = [];
@@ -664,6 +712,7 @@
     let adTimer = null;
     let apkConfig = null;
     let apkDismissed = false;
+    let deferredPwaPrompt = null;
 
     let screenStack = ["home"];
     let currentScreen = "home";
@@ -685,6 +734,54 @@
       setTimeout(() => t.classList.remove("show"), 2600);
     };
     window.copyText = (txt) => { navigator.clipboard?.writeText(txt); showToast("কপি হয়েছে: " + txt); };
+
+    function playAdminBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1180, ctx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.36);
+      } catch (_) {}
+    }
+
+    function triggerAdminNotification(title, body, tab = "orders") {
+      if (!currentUser || currentUser.uid !== ADMIN_UID) return;
+      playAdminBeep();
+      const banner = document.getElementById("adminAlertBanner");
+      document.getElementById("adminAlertTitle").textContent = title;
+      document.getElementById("adminAlertBody").textContent = body;
+      banner.dataset.tab = tab;
+      banner.classList.add("show");
+      clearTimeout(alertTimer);
+      alertTimer = setTimeout(() => banner.classList.remove("show"), 7000);
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        try { new Notification(title, { body, tag: "mirsa-admin-alert" }); } catch (_) {}
+      }
+    }
+
+    window.openAdminFromAlert = () => {
+      const tab = document.getElementById("adminAlertBanner").dataset.tab || "orders";
+      document.getElementById("adminAlertBanner").classList.remove("show");
+      openAdminGate();
+      setTimeout(() => switchAdminTab(tab), 80);
+    };
+
+    window.toggleAdminNotifications = async () => {
+      playAdminBeep();
+      if (!("Notification" in window)) { showToast("Sound Alert চালু আছে!"); return; }
+      if (Notification.permission === "granted") { showToast("Push & Sound Alert চালু আছে!"); return; }
+      const perm = await Notification.requestPermission();
+      showToast(perm === "granted" ? "Notification চালু হয়েছে!" : "In-App & Sound Alert চালু আছে।");
+    };
 
     function getDisplayName(userOrObj) {
       if (!userOrObj) return "Guest User";
@@ -973,15 +1070,40 @@
       apkConfig = v.apk || null; renderApkBanner();
     });
 
+    window.addEventListener("beforeinstallprompt", (e) => {
+      if (isStandaloneApp()) return;
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      renderApkBanner();
+    });
+
     function renderApkBanner() {
       const banner = document.getElementById("apkBanner");
-      if (!apkConfig || !apkConfig.enabled || !apkConfig.url || apkDismissed) { banner.classList.remove("show"); return; }
-      document.getElementById("apkBannerTitle").textContent = apkConfig.name || "Install Mirsa Topup App";
-      document.getElementById("apkBannerSub").textContent = apkConfig.subtitle || "Install the app for better experience";
-      document.getElementById("apkInstallLink").href = apkConfig.url;
-      document.getElementById("apkIconBox").innerHTML = apkConfig.icon ? `<img src="${apkConfig.icon}" alt="APK" />` : "↓";
+      if (isStandaloneApp() || apkDismissed) { banner.classList.remove("show"); return; }
+      const hasConfig = apkConfig && apkConfig.enabled && apkConfig.url;
+      if (!hasConfig && !deferredPwaPrompt) { banner.classList.remove("show"); return; }
+      document.getElementById("apkBannerTitle").textContent = apkConfig?.name || "Install Mirsa Topup App";
+      document.getElementById("apkBannerSub").textContent = apkConfig?.subtitle || "Install the app for better experience";
+      const linkEl = document.getElementById("apkInstallLink");
+      linkEl.href = hasConfig ? apkConfig.url : "#";
+      document.getElementById("apkIconBox").innerHTML = apkConfig?.icon ? `<img src="${apkConfig.icon}" alt="APK" />` : "↓";
       banner.classList.add("show");
     }
+
+    document.getElementById("apkInstallLink").addEventListener("click", async (e) => {
+      if (deferredPwaPrompt) {
+        e.preventDefault();
+        deferredPwaPrompt.prompt();
+        const choice = await deferredPwaPrompt.userChoice;
+        if (choice?.outcome === "accepted") {
+          localStorage.setItem("mirsa_app_installed", "1");
+          syncInstalledAppState();
+          showToast("App install হচ্ছে!");
+        }
+        deferredPwaPrompt = null;
+      }
+    });
+
     window.dismissApkBanner = () => { apkDismissed = true; renderApkBanner(); };
     document.getElementById("apkConfigForm").addEventListener("submit", async (e) => {
       e.preventDefault(); apkDismissed = false;
@@ -1001,11 +1123,23 @@
 
     getRedirectResult(auth).catch(() => {});
     document.getElementById("loginBtn").onclick = async () => {
-      try { await signInWithPopup(auth, provider); showToast("Gmail লগইন সফল!"); }
-      catch (err) {
+      if (isEmbeddedWebView()) {
+        const browserUrl = "https://mirsa-topup.bond/#profile";
+        try { window.open(browserUrl, "_system"); } catch (_) {}
+        setTimeout(() => {
+          if (!currentUser) window.location.href = browserUrl;
+        }, 250);
+        return;
+      }
+      try {
+        await signInWithPopup(auth, provider);
+        showToast("Gmail লগইন সফল!");
+      } catch (err) {
         if (err?.code === "auth/popup-blocked" || err?.code === "auth/operation-not-supported-in-this-environment") {
           try { await signInWithRedirect(auth, provider); } catch (e2) { showToast("Login error: " + e2.message); }
-        } else { showToast("Login error: " + err.message); }
+        } else {
+          showToast("Login error: " + err.message);
+        }
       }
     };
     document.getElementById("logoutBtn").onclick = async () => { await signOut(auth); showToast("Signed out"); };
@@ -1089,6 +1223,7 @@
       document.getElementById("logoutBtn").style.display = user ? "inline-block" : "none";
       document.getElementById("supportPin").textContent = user ? user.uid.slice(0, 6).toUpperCase() : "------";
       renderOrders();
+      renderAdminOrders();
     });
 
     const npSecEl = document.getElementById("npSection");
@@ -1154,7 +1289,22 @@
     });
 
     onValue(ref(db, "orders"), (snap) => {
-      allOrders = Object.values(snap.val() || {}).sort((a, b) => parseOrderTime(b) - parseOrderTime(a));
+      const rawOrders = Object.values(snap.val() || {}).sort((a, b) => parseOrderTime(b) - parseOrderTime(a));
+      if (ordersInitialized && currentUser && currentUser.uid === ADMIN_UID) {
+        const fresh = rawOrders.filter(o => o?.orderId && !seenOrderIds.has(o.orderId) && o.status === "Pending");
+        if (fresh.length) {
+          const newest = fresh[0];
+          const isWallet = newest.type === "wallet_add";
+          triggerAdminNotification(
+            isWallet ? "নতুন Add Money রিকোয়েস্ট!" : "নতুন অর্ডার এসেছে!",
+            `${newest.customerEmail || newest.customerName || "User"} • ${newest.packageName} • ৳${Number(newest.price || 0)}`,
+            isWallet ? "wallet" : "orders"
+          );
+        }
+      }
+      seenOrderIds = new Set(rawOrders.map(o => o?.orderId).filter(Boolean));
+      ordersInitialized = true;
+      allOrders = rawOrders;
       renderLive(); renderOrders(); renderAdminOrders(); renderAdminWallet();
     });
 
@@ -1182,8 +1332,13 @@
     }
 
     function renderAdminOrders() {
+      const box = document.getElementById("adminOrdersList");
+      if (!currentUser || currentUser.uid !== ADMIN_UID) {
+        box.innerHTML = `<div class="empty glass">Admin Gmail দিয়ে লগইন করলে Orders লিস্ট দেখাবে।</div>`;
+        return;
+      }
       const list = allOrders.filter(o => o.type !== "wallet_add");
-      document.getElementById("adminOrdersList").innerHTML = list.length ? list.map(o => {
+      box.innerHTML = list.length ? list.map(o => {
         const email = (o.customerEmail || (o.userUid ? memberEmailByUid.get(o.userUid) : "") || "").trim();
         const buyerLabel = email || (o.userUid ? `UID: ${o.userUid.slice(0, 10)}...` : "Gmail নেই");
         const nameLabel = getDisplayName({ name: o.customerName, email });
@@ -1214,7 +1369,12 @@
     }
 
     function renderAdminWallet() {
-      document.getElementById("adminWalletRequestsList").innerHTML = allOrders.filter(o => o.type === "wallet_add").map(r => {
+      const box = document.getElementById("adminWalletRequestsList");
+      if (!currentUser || currentUser.uid !== ADMIN_UID) {
+        box.innerHTML = `<div class="empty glass">Admin Gmail দিয়ে লগইন করলে Add Money রিকোয়েস্ট দেখাবে।</div>`;
+        return;
+      }
+      box.innerHTML = allOrders.filter(o => o.type === "wallet_add").map(r => {
         const email = (r.customerEmail || (r.userUid ? memberEmailByUid.get(r.userUid) : "") || "").trim();
         return `<div class="card-box glass"><div><strong>#${r.orderId} • ৳${r.price}</strong> (${r.status})</div><small style="color:var(--muted);">${email || r.customerName || "User"} • Trx: ${r.trxId}</small><div style="display:flex;gap:8px;margin-top:8px;"><button class="btn btn-success" style="flex:1;" onclick="setOrderStatus('${r.orderId}','Complete')">Approve</button><button class="btn btn-danger" style="flex:1;" onclick="setOrderStatus('${r.orderId}','Cancel')">Reject</button></div></div>`;
       }).join("");
