@@ -370,7 +370,7 @@
         <p id="profileRankSub" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">অর্ডার করতে Gmail দিয়ে লগইন করুন</p>
         <button class="btn btn-gold" id="loginBtn">Gmail দিয়ে Login</button>
         <button class="btn btn-outline" id="logoutBtn" style="display:none;">Sign Out</button>
-        <div id="appLoginHint" style="display:none;margin-top:10px;font-size:11.5px;color:var(--muted);">অ্যাপে Google Login ব্লক হলে ব্রাউজারে খুলে Gmail দিয়ে লগইন হবে।</div>
+        <div id="appLoginHint" style="display:none;margin-top:10px;font-size:11.5px;color:var(--muted);">অ্যাপে Google Login ব্লক হলে Chrome/Browser-এ খুলে Gmail দিয়ে লগইন হবে; লগইন শেষে অ্যাপে ফিরে এলে অ্যাকাউন্ট আপডেট হবে।</div>
       </div>
 
       <div class="rank-hero-card">
@@ -563,7 +563,8 @@
 
     const isEmbeddedWebView = () => {
       const ua = navigator.userAgent || "";
-      return /wv|WebView|FBAN|FBAV|Instagram|Line|Telegram/i.test(ua) || (isStandaloneApp() && /Android/i.test(ua));
+      const hasBridge = typeof window.Android !== "undefined" || typeof window.MirsaNative !== "undefined";
+      return hasBridge || /wv|WebView|FBAN|FBAV|Instagram|Line|Telegram/i.test(ua) || (isStandaloneApp() && /Android/i.test(ua));
     };
 
     function syncInstalledAppState() {
@@ -714,8 +715,10 @@
     let apkDismissed = false;
     let deferredPwaPrompt = null;
 
-    let screenStack = ["home"];
-    let currentScreen = "home";
+    const VALID_SCREENS = new Set(["home","topup","orders","addmoney","leaderboard","profile","admin-login","admin"]);
+    const initialHashScreen = (location.hash || "").replace(/^#/, "").split("?")[0];
+    let currentScreen = VALID_SCREENS.has(initialHashScreen) ? initialHashScreen : "home";
+    let screenStack = [currentScreen];
     let ignorePop = false;
 
     const bBg = document.getElementById("bubbleBg");
@@ -810,6 +813,7 @@
     }
 
     function applyScreen(name) {
+      if (!VALID_SCREENS.has(name)) name = "home";
       currentScreen = name;
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById("screen-" + name)?.classList.add("active");
@@ -820,7 +824,7 @@
     }
 
     window.navigateTo = (name, fromPop = false) => {
-      if (!document.getElementById("screen-" + name)) return;
+      if (!VALID_SCREENS.has(name)) return;
       if (!fromPop && name !== currentScreen) {
         screenStack.push(name);
         try { history.pushState({ screen: name }, "", "#" + name); } catch (_) {}
@@ -1121,26 +1125,63 @@
     }
     window.saveSectionMeta = async (s) => { const k = encodeURIComponent(s); await update(ref(db, `config/sectionMeta/${s}`), { badge: document.getElementById("badge_"+k).value.trim(), status: document.getElementById("status_"+k).value }); showToast(`"${s}" আপডেট হয়েছে!`); };
 
-    getRedirectResult(auth).catch(() => {});
-    document.getElementById("loginBtn").onclick = async () => {
-      if (isEmbeddedWebView()) {
-        const browserUrl = "https://mirsa-topup.bond/#profile";
-        try { window.open(browserUrl, "_system"); } catch (_) {}
-        setTimeout(() => {
-          if (!currentUser) window.location.href = browserUrl;
-        }, 250);
+    const urlParams = new URLSearchParams(window.location.search);
+    const shouldAutoLogin = urlParams.get("auth_login") === "1";
+
+    function openExternalLoginBrowser() {
+      const targetUrl = "https://mirsa-topup.bond/?auth_login=1#profile";
+      if (window.Android && typeof window.Android.openExternalUrl === "function") {
+        window.Android.openExternalUrl(targetUrl);
+        showToast("Chrome/Browser-এ Gmail লগইন খুলছে...");
         return;
       }
+      const intentUrl = "intent://mirsa-topup.bond/?auth_login=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(targetUrl) + ";end";
+      try {
+        window.location.href = intentUrl;
+      } catch (_) {
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
+      }
+      showToast("ব্রাউজারে Gmail দিয়ে লগইন করুন");
+    }
+
+    async function runGoogleSignIn() {
       try {
         await signInWithPopup(auth, provider);
         showToast("Gmail লগইন সফল!");
       } catch (err) {
         if (err?.code === "auth/popup-blocked" || err?.code === "auth/operation-not-supported-in-this-environment") {
-          try { await signInWithRedirect(auth, provider); } catch (e2) { showToast("Login error: " + e2.message); }
+          try {
+            await signInWithRedirect(auth, provider);
+          } catch (e2) {
+            showToast("Login error: " + e2.message);
+          }
         } else {
           showToast("Login error: " + err.message);
         }
       }
+    }
+
+    getRedirectResult(auth)
+      .then((res) => {
+        if (res?.user) {
+          showToast("Gmail লগইন সফল!");
+          applyScreen("profile");
+        }
+      })
+      .catch(() => {});
+
+    if (shouldAutoLogin && !isEmbeddedWebView()) {
+      setTimeout(() => {
+        if (!auth.currentUser) runGoogleSignIn();
+      }, 350);
+    }
+
+    document.getElementById("loginBtn").onclick = async () => {
+      if (isEmbeddedWebView()) {
+        openExternalLoginBrowser();
+        return;
+      }
+      await runGoogleSignIn();
     };
     document.getElementById("logoutBtn").onclick = async () => { await signOut(auth); showToast("Signed out"); };
 
@@ -1391,7 +1432,8 @@
       showToast(`Status: ${nextStatus}`);
     };
 
-    try { history.replaceState({ screen: "home" }, "", "#home"); } catch (_) {}
+    try { history.replaceState({ screen: currentScreen }, "", "#" + currentScreen); } catch (_) {}
+    applyScreen(currentScreen);
     renderHomeSections(); renderAdminSectionMeta(); renderPackages(); renderRank(0);
   </script>
 </body>
