@@ -198,6 +198,18 @@
     .empty { text-align: center; color: var(--muted); font-size: 13px; padding: 16px; }
     .member-row, .delivery-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid rgba(255, 210, 76, 0.12); font-size: 12.5px; }
     .dev-link { color: var(--dev-red); font-weight: 700; text-decoration: none; }
+
+    /* Gmail + Password Modal */
+    .auth-modal-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .auth-modal-backdrop.show { display: flex; }
+    .auth-modal-card { width: 100%; max-width: 420px; padding: 18px; border-radius: 20px; background: rgba(16, 14, 10, 0.98); border: 1.5px solid rgba(255, 210, 76, 0.45); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.85); }
+    .auth-modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .auth-modal-close { background: none; border: none; color: var(--muted); font-size: 22px; cursor: pointer; line-height: 1; padding: 0 4px; }
+    .auth-mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+    .auth-mode-btn { padding: 8px; border-radius: 10px; border: 1px solid var(--border); background: rgba(10, 9, 7, 0.85); color: var(--muted); font-family: 'Hind Siliguri', sans-serif; font-weight: 700; cursor: pointer; font-size: 12.5px; }
+    .auth-mode-btn.active { background: linear-gradient(135deg, #ffe07d, #d4941a); color: #090703; border-color: var(--gold); }
+    .auth-msg { font-size: 12px; color: var(--danger); margin-bottom: 8px; min-height: 16px; }
+    .auth-msg.ok { color: var(--success); }
   </style>
 </head>
 <body>
@@ -209,6 +221,42 @@
       <small id="adminAlertBody" style="color:var(--text);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></small>
     </div>
     <button type="button" class="btn btn-gold" style="padding:6px 10px;font-size:11.5px;">দেখুন</button>
+  </div>
+
+  <!-- Gmail + Password Login Modal -->
+  <div class="auth-modal-backdrop" id="authModalBackdrop" onclick="if(event.target===this)closeAuthModal()">
+    <div class="auth-modal-card">
+      <div class="auth-modal-head">
+        <div>
+          <strong style="color:var(--gold);font-size:16px;">Gmail দিয়ে Login</strong>
+          <div style="font-size:11.5px;color:var(--muted);">আপনার Gmail ও Password দিন</div>
+        </div>
+        <button type="button" class="auth-modal-close" onclick="closeAuthModal()">×</button>
+      </div>
+
+      <div class="auth-mode-tabs">
+        <button type="button" class="auth-mode-btn active" id="authTabLogin" onclick="switchAuthMode('login')">Login</button>
+        <button type="button" class="auth-mode-btn" id="authTabSignup" onclick="switchAuthMode('signup')">New Account</button>
+      </div>
+
+      <form id="emailAuthForm">
+        <div class="field">
+          <label>Gmail / Email *</label>
+          <input type="email" id="authEmailInput" placeholder="example@gmail.com" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label>Password *</label>
+          <input type="password" id="authPasswordInput" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড" required minlength="6" autocomplete="current-password" />
+        </div>
+        <div class="auth-msg" id="authMsgBox"></div>
+        <button type="submit" class="btn btn-gold" style="width:100%;" id="authSubmitBtn">Gmail + Password দিয়ে Login</button>
+      </form>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;">
+        <button type="button" class="btn btn-outline" style="flex:1;padding:8px;font-size:12px;" id="authResetBtn">Password ভুলে গেছেন?</button>
+        <button type="button" class="btn btn-outline" style="flex:1;padding:8px;font-size:12px;" id="authGoogleBtn">Google Pop-up</button>
+      </div>
+    </div>
   </div>
 
   <div class="app-wrap">
@@ -368,9 +416,9 @@
         <div class="avatar-btn" id="profileBigAvatar" style="width:64px;height:64px;font-size:26px;margin:0 auto 10px;">G</div>
         <h3 id="profileName" style="color:var(--gold);">Guest User</h3>
         <p id="profileRankSub" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">অর্ডার করতে Gmail দিয়ে লগইন করুন</p>
-        <button class="btn btn-gold" id="loginBtn">Gmail দিয়ে Login</button>
-        <button class="btn btn-outline" id="logoutBtn" style="display:none;">Sign Out</button>
-        <div id="appLoginHint" style="display:none;margin-top:10px;font-size:11.5px;color:var(--muted);">অ্যাপে Google Login ব্লক হলে Chrome/Browser-এ খুলে Gmail দিয়ে লগইন হবে; লগইন শেষে অ্যাপে ফিরে এলে অ্যাকাউন্ট আপডেট হবে।</div>
+        <button class="btn btn-gold" id="loginBtn" type="button">Gmail দিয়ে Login</button>
+        <button class="btn btn-outline" id="logoutBtn" type="button" style="display:none;">Sign Out</button>
+        <div id="appLoginHint" style="display:none;margin-top:10px;font-size:11.5px;color:var(--muted);">বাটনে চাপলে Gmail + Password লগইন বক্স খুলবে।</div>
       </div>
 
       <div class="rank-hero-card">
@@ -532,7 +580,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
     import { getDatabase, ref, set, update, remove, push, onValue, runTransaction, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
     const firebaseConfig = {
@@ -714,6 +762,7 @@
     let apkConfig = null;
     let apkDismissed = false;
     let deferredPwaPrompt = null;
+    let authMode = "login";
 
     const VALID_SCREENS = new Set(["home","topup","orders","addmoney","leaderboard","profile","admin-login","admin"]);
     const initialHashScreen = (location.hash || "").replace(/^#/, "").split("?")[0];
@@ -1125,64 +1174,95 @@
     }
     window.saveSectionMeta = async (s) => { const k = encodeURIComponent(s); await update(ref(db, `config/sectionMeta/${s}`), { badge: document.getElementById("badge_"+k).value.trim(), status: document.getElementById("status_"+k).value }); showToast(`"${s}" আপডেট হয়েছে!`); };
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const shouldAutoLogin = urlParams.get("auth_login") === "1";
-
-    function openExternalLoginBrowser() {
-      const targetUrl = "https://mirsa-topup.bond/?auth_login=1#profile";
-      if (window.Android && typeof window.Android.openExternalUrl === "function") {
-        window.Android.openExternalUrl(targetUrl);
-        showToast("Chrome/Browser-এ Gmail লগইন খুলছে...");
-        return;
-      }
-      const intentUrl = "intent://mirsa-topup.bond/?auth_login=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(targetUrl) + ";end";
-      try {
-        window.location.href = intentUrl;
-      } catch (_) {
-        window.open(targetUrl, "_blank", "noopener,noreferrer");
-      }
-      showToast("ব্রাউজারে Gmail দিয়ে লগইন করুন");
+    /* Gmail + Password Modal Logic */
+    function setAuthMsg(txt, ok = false) {
+      const el = document.getElementById("authMsgBox");
+      el.textContent = txt || "";
+      el.classList.toggle("ok", !!ok);
     }
 
-    async function runGoogleSignIn() {
+    window.openAuthModal = (mode = "login") => {
+      switchAuthMode(mode);
+      setAuthMsg("");
+      document.getElementById("authModalBackdrop").classList.add("show");
+      setTimeout(() => document.getElementById("authEmailInput")?.focus(), 80);
+    };
+
+    window.closeAuthModal = () => {
+      document.getElementById("authModalBackdrop").classList.remove("show");
+      setAuthMsg("");
+    };
+
+    window.switchAuthMode = (mode) => {
+      authMode = mode;
+      document.getElementById("authTabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("authTabSignup").classList.toggle("active", mode === "signup");
+      document.getElementById("authSubmitBtn").textContent =
+        mode === "signup" ? "Gmail + Password দিয়ে Account বানান" : "Gmail + Password দিয়ে Login";
+      document.getElementById("authPasswordInput").autocomplete =
+        mode === "signup" ? "new-password" : "current-password";
+      setAuthMsg("");
+    };
+
+    document.getElementById("emailAuthForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("authEmailInput").value.trim();
+      const password = document.getElementById("authPasswordInput").value;
+      const btn = document.getElementById("authSubmitBtn");
+      btn.disabled = true;
+      setAuthMsg("যাচাই করা হচ্ছে...", true);
+      try {
+        if (authMode === "signup") {
+          await createUserWithEmailAndPassword(auth, email, password);
+          showToast("অ্যাকাউন্ট তৈরি ও লগইন সফল!");
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+          showToast("Gmail লগইন সফল!");
+        }
+        closeAuthModal();
+      } catch (err) {
+        const code = err?.code || "";
+        if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+          setAuthMsg("Gmail বা Password ভুল। নতুন হলে 'New Account' ট্যাবে যান।");
+        } else if (code === "auth/email-already-in-use") {
+          setAuthMsg("এই Gmail দিয়ে আগে থেকেই অ্যাকাউন্ট আছে। 'Login' ট্যাবে যান।");
+        } else if (code === "auth/weak-password") {
+          setAuthMsg("Password কমপক্ষে ৬ অক্ষরের হতে হবে।");
+        } else {
+          setAuthMsg(err?.message || "Login error");
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("authResetBtn").addEventListener("click", async () => {
+      const email = document.getElementById("authEmailInput").value.trim();
+      if (!email) { setAuthMsg("আগে Gmail বক্সে আপনার ইমেইল লিখুন।"); return; }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        setAuthMsg("Reset লিংক আপনার Gmail-এ পাঠানো হয়েছে!", true);
+      } catch (err) {
+        setAuthMsg(err?.message || "Reset লিংক পাঠানো যায়নি।");
+      }
+    });
+
+    document.getElementById("authGoogleBtn").addEventListener("click", async () => {
       try {
         await signInWithPopup(auth, provider);
-        showToast("Gmail লগইন সফল!");
+        showToast("Google লগইন সফল!");
+        closeAuthModal();
       } catch (err) {
         if (err?.code === "auth/popup-blocked" || err?.code === "auth/operation-not-supported-in-this-environment") {
-          try {
-            await signInWithRedirect(auth, provider);
-          } catch (e2) {
-            showToast("Login error: " + e2.message);
-          }
+          try { await signInWithRedirect(auth, provider); } catch (e2) { setAuthMsg(e2.message); }
         } else {
-          showToast("Login error: " + err.message);
+          setAuthMsg(err?.message || "Google Login error");
         }
       }
-    }
+    });
 
-    getRedirectResult(auth)
-      .then((res) => {
-        if (res?.user) {
-          showToast("Gmail লগইন সফল!");
-          applyScreen("profile");
-        }
-      })
-      .catch(() => {});
-
-    if (shouldAutoLogin && !isEmbeddedWebView()) {
-      setTimeout(() => {
-        if (!auth.currentUser) runGoogleSignIn();
-      }, 350);
-    }
-
-    document.getElementById("loginBtn").onclick = async () => {
-      if (isEmbeddedWebView()) {
-        openExternalLoginBrowser();
-        return;
-      }
-      await runGoogleSignIn();
-    };
+    getRedirectResult(auth).catch(() => {});
+    document.getElementById("loginBtn").onclick = () => openAuthModal("login");
     document.getElementById("logoutBtn").onclick = async () => { await signOut(auth); showToast("Signed out"); };
 
     function renderAdminMembers() {
@@ -1292,7 +1372,7 @@
 
     document.getElementById("orderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!currentUser) { showToast("আগে Gmail দিয়ে লগইন করুন!"); navigateTo("profile"); return; }
+      if (!currentUser) { showToast("আগে Gmail দিয়ে লগইন করুন!"); navigateTo("profile"); openAuthModal("login"); return; }
       if (!selectedPkg) return;
       const price = Number(selectedPkg.price), nowMs = Date.now(), orderId = "MT" + nowMs;
       const pkgLabel = SOCIAL_SECTIONS.has(activeSection) ? `[${activeBoostType}] ${selectedPkg.name}` : selectedPkg.name;
@@ -1317,7 +1397,7 @@
 
     document.getElementById("addMoneyForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!currentUser) { showToast("আগে Gmail দিয়ে লগইন করুন!"); navigateTo("profile"); return; }
+      if (!currentUser) { showToast("আগে Gmail দিয়ে লগইন করুন!"); navigateTo("profile"); openAuthModal("login"); return; }
       const nowMs = Date.now(), reqId = "AM" + nowMs;
       await set(ref(db, `orders/${reqId}`), {
         orderId: reqId, type: "wallet_add", paymentMethod: "bkash", userUid: currentUser.uid,
